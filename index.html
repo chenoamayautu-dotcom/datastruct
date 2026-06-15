@@ -1,0 +1,3628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>数据结构思维导图 · 王道考研</title>
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0
+			}
+
+			:root {
+				--bg-primary: #ffffff;
+				--bg-secondary: #f5f4f0;
+				--bg-tertiary: #eeece8;
+				--text-primary: #1a1a18;
+				--text-secondary: #6b6a64;
+				--text-tertiary: #9c9a92;
+				--border-light: rgba(0, 0, 0, 0.09);
+				--border-mid: rgba(0, 0, 0, 0.18);
+				--accent: #7F77DD;
+				--accent-bg: #EEEDFE;
+				--radius-md: 8px;
+				--radius-lg: 12px;
+				--font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+				--font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+			}
+
+			@media(prefers-color-scheme:dark) {
+				:root {
+					--bg-primary: #1e1e1c;
+					--bg-secondary: #28281f;
+					--bg-tertiary: #222220;
+					--text-primary: #e8e6dc;
+					--text-secondary: #9c9a92;
+					--text-tertiary: #6b6a64;
+					--border-light: rgba(255, 255, 255, 0.07);
+					--border-mid: rgba(255, 255, 255, 0.14);
+					--accent: #AFA9EC;
+					--accent-bg: #26215C;
+				}
+			}
+
+			body {
+				font-family: var(--font-sans);
+				background: var(--bg-tertiary);
+				color: var(--text-primary);
+				min-height: 100vh
+			}
+
+			.app {
+				display: flex;
+				height: 100vh;
+				overflow: hidden
+			}
+
+			/* Sidebar */
+			.sidebar {
+				width: 215px;
+				min-width: 215px;
+				background: var(--bg-primary);
+				border-right: 0.5px solid var(--border-light);
+				display: flex;
+				flex-direction: column;
+				overflow-y: auto
+			}
+
+			.sidebar-header {
+				padding: 18px 16px 13px;
+				border-bottom: 0.5px solid var(--border-light)
+			}
+
+			.sidebar-header h1 {
+				font-size: 14px;
+				font-weight: 600;
+				color: var(--text-primary);
+				letter-spacing: .2px
+			}
+
+			.sidebar-header p {
+				font-size: 11.5px;
+				color: var(--text-secondary);
+				margin-top: 3px
+			}
+
+			.nav-section {
+				padding: 8px 0 4px
+			}
+
+			.nav-label {
+				padding: 6px 16px 4px;
+				font-size: 10.5px;
+				color: var(--text-tertiary);
+				letter-spacing: .7px;
+				text-transform: uppercase
+			}
+
+			.nav-item {
+				display: flex;
+				align-items: center;
+				gap: 9px;
+				padding: 8px 16px;
+				cursor: pointer;
+				font-size: 12.5px;
+				color: var(--text-secondary);
+				border-left: 2px solid transparent;
+				transition: all .14s;
+				user-select: none
+			}
+
+			.nav-item:hover {
+				background: var(--bg-secondary);
+				color: var(--text-primary)
+			}
+
+			.nav-item.active {
+				background: var(--bg-secondary);
+				color: var(--text-primary);
+				border-left-color: #7F77DD;
+				font-weight: 500
+			}
+
+			.nav-item .num {
+				width: 21px;
+				height: 21px;
+				border-radius: 50%;
+				background: var(--bg-secondary);
+				font-size: 10.5px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: var(--text-secondary);
+				flex-shrink: 0;
+				font-weight: 500
+			}
+
+			.nav-item.active .num {
+				background: var(--accent-bg);
+				color: #534AB7
+			}
+
+			@media(prefers-color-scheme:dark) {
+				.nav-item.active .num {
+					color: #AFA9EC
+				}
+			}
+
+			/* Main */
+			.main {
+				flex: 1;
+				overflow-y: auto;
+				padding: 26px 26px 40px
+			}
+
+			/* Overview */
+			.page-title {
+				font-size: 19px;
+				font-weight: 600;
+				color: var(--text-primary);
+				margin-bottom: 4px
+			}
+
+			.page-sub {
+				font-size: 12.5px;
+				color: var(--text-secondary);
+				margin-bottom: 20px
+			}
+
+			.overview-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+				gap: 12px
+			}
+
+			.chapter-card {
+				background: var(--bg-primary);
+				border: 0.5px solid var(--border-light);
+				border-radius: var(--radius-lg);
+				padding: 16px 15px;
+				cursor: pointer;
+				transition: all .17s
+			}
+
+			.chapter-card:hover {
+				border-color: var(--border-mid);
+				transform: translateY(-1px);
+				box-shadow: 0 4px 16px rgba(0, 0, 0, .07)
+			}
+
+			.chapter-card .icon {
+				width: 36px;
+				height: 36px;
+				border-radius: 9px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 18px;
+				margin-bottom: 11px
+			}
+
+			.chapter-card h3 {
+				font-size: 12.5px;
+				font-weight: 600;
+				color: var(--text-primary);
+				margin-bottom: 5px
+			}
+
+			.chapter-card p {
+				font-size: 11.5px;
+				color: var(--text-secondary);
+				line-height: 1.6
+			}
+
+			/* Chapter page */
+			.back-btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				font-size: 12.5px;
+				color: var(--text-secondary);
+				cursor: pointer;
+				margin-bottom: 14px;
+				padding: 5px 11px;
+				border-radius: 6px;
+				border: 0.5px solid var(--border-light);
+				background: var(--bg-primary);
+				transition: all .14s;
+				user-select: none
+			}
+
+			.back-btn:hover {
+				border-color: var(--border-mid);
+				color: var(--text-primary)
+			}
+
+			.back-btn svg {
+				width: 13px;
+				height: 13px
+			}
+
+			.mindmap-wrap {
+				background: var(--bg-primary);
+				border: 0.5px solid var(--border-light);
+				border-radius: var(--radius-lg);
+				padding: 20px;
+				margin-bottom: 14px;
+				overflow-x: auto
+			}
+
+			.panels {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 13px
+			}
+
+			@media(max-width:720px) {
+				.panels {
+					grid-template-columns: 1fr
+				}
+
+				.app {
+					flex-direction: column
+				}
+
+				.sidebar {
+					width: 100%;
+					height: auto;
+					min-width: 0;
+					max-height: 200px
+				}
+			}
+
+			.panel {
+				background: var(--bg-primary);
+				border: 0.5px solid var(--border-light);
+				border-radius: var(--radius-lg);
+				overflow: hidden
+			}
+
+			.panel-header {
+				padding: 11px 15px;
+				border-bottom: 0.5px solid var(--border-light);
+				display: flex;
+				align-items: center;
+				gap: 8px
+			}
+
+			.panel-header .dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				flex-shrink: 0
+			}
+
+			.panel-header h2 {
+				font-size: 12.5px;
+				font-weight: 600;
+				color: var(--text-primary)
+			}
+
+			.panel-body {
+				padding: 14px;
+				max-height: 520px;
+				overflow-y: auto
+			}
+
+			/* Code block with copy button */
+			.code-wrap {
+				position: relative
+			}
+
+			.code-block {
+				font-family: var(--font-mono);
+				font-size: 11px;
+				line-height: 1.8;
+				color: var(--text-primary);
+				white-space: pre;
+				background: var(--bg-secondary);
+				border-radius: 7px;
+				padding: 14px 14px 14px 14px;
+				overflow-x: auto;
+				tab-size: 4
+			}
+
+			.copy-btn {
+				position: absolute;
+				top: 8px;
+				right: 8px;
+				background: var(--bg-primary);
+				border: 0.5px solid var(--border-mid);
+				border-radius: 5px;
+				padding: 3px 9px;
+				font-size: 11px;
+				color: var(--text-secondary);
+				cursor: pointer;
+				transition: all .13s;
+				font-family: var(--font-sans)
+			}
+
+			.copy-btn:hover {
+				color: var(--text-primary)
+			}
+
+			.copy-btn.copied {
+				color: #1D9E75;
+				border-color: #1D9E75
+			}
+
+			/* Tab switcher inside code panel */
+			.tab-bar {
+				display: flex;
+				gap: 0;
+				border-bottom: 0.5px solid var(--border-light);
+				padding: 0 14px;
+				background: var(--bg-primary)
+			}
+
+			.tab {
+				padding: 9px 13px;
+				font-size: 11.5px;
+				cursor: pointer;
+				color: var(--text-secondary);
+				border-bottom: 2px solid transparent;
+				transition: all .13s;
+				white-space: nowrap
+			}
+
+			.tab.active {
+				color: var(--accent);
+				border-bottom-color: var(--accent);
+				font-weight: 500
+			}
+
+			.tab-content {
+				display: none
+			}
+
+			.tab-content.active {
+				display: block
+			}
+
+			/* Exam items */
+			.key-tag {
+				display: inline-block;
+				background: var(--accent-bg);
+				color: #534AB7;
+				font-size: 10.5px;
+				padding: 2px 7px;
+				border-radius: 4px;
+				margin: 2px 2px 2px 0;
+				font-weight: 500
+			}
+
+			.key-tag.med {
+				background: #E1F5EE;
+				color: #0F6E56
+			}
+
+			.key-tag.hard {
+				background: #FAECE7;
+				color: #993C1D
+			}
+
+			@media(prefers-color-scheme:dark) {
+				.key-tag {
+					background: #26215C;
+					color: #AFA9EC
+				}
+
+				.key-tag.med {
+					background: #04342C;
+					color: #5DCAA5
+				}
+
+				.key-tag.hard {
+					background: #4A1B0C;
+					color: #F0997B
+				}
+			}
+
+			.exam-item {
+				padding: 10px 0;
+				border-bottom: 0.5px solid var(--border-light)
+			}
+
+			.exam-item:last-child {
+				border-bottom: none
+			}
+
+			.exam-item .etags {
+				margin-bottom: 4px
+			}
+
+			.exam-item .eq {
+				font-size: 12.5px;
+				font-weight: 500;
+				color: var(--text-primary);
+				margin-bottom: 4px
+			}
+
+			.exam-item .ea {
+				font-size: 11.5px;
+				color: var(--text-secondary);
+				line-height: 1.65
+			}
+
+			/* Complexity table */
+			.cplx-table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 11px;
+				margin-top: 4px
+			}
+
+			.cplx-table th {
+				padding: 6px 8px;
+				background: var(--bg-secondary);
+				color: var(--text-secondary);
+				font-weight: 500;
+				text-align: left;
+				border: 0.5px solid var(--border-light)
+			}
+
+			.cplx-table td {
+				padding: 6px 8px;
+				border: 0.5px solid var(--border-light);
+				color: var(--text-primary)
+			}
+
+			.cplx-table tr:nth-child(even) td {
+				background: var(--bg-secondary)
+			}
+		</style>
+	</head>
+	<body>
+		<div class="app">
+			<nav class="sidebar">
+				<div class="sidebar-header">
+					<h1>📚 数据结构</h1>
+					<p>王道考研 · 思维导图笔记</p>
+				</div>
+				<div class="nav-section">
+					<div class="nav-item active" onclick="showOverview(this)" id="nav-overview">
+						<span class="num">≡</span> 总览
+					</div>
+					<div class="nav-label">章节</div>
+					<div class="nav-item" onclick="showChapter(0,this)"><span class="num">1</span>线性表</div>
+					<div class="nav-item" onclick="showChapter(1,this)"><span class="num">2</span>栈与队列</div>
+					<div class="nav-item" onclick="showChapter(2,this)"><span class="num">3</span>串</div>
+					<div class="nav-item" onclick="showChapter(3,this)"><span class="num">4</span>树与二叉树</div>
+					<div class="nav-item" onclick="showChapter(4,this)"><span class="num">5</span>图</div>
+					<div class="nav-item" onclick="showChapter(5,this)"><span class="num">6</span>查找</div>
+					<div class="nav-item" onclick="showChapter(6,this)"><span class="num">7</span>排序</div>
+					<div class="nav-item" onclick="showChapter(7,this)"><span class="num">8</span>数组与广义表</div>
+				</div>
+			</nav>
+
+			<div class="main" id="main-area">
+				<div id="overview-page">
+					<div class="page-title">章节总览</div>
+					<div class="page-sub">王道考研数据结构 · 共 8 章 · 点击章节进入详细思维导图</div>
+					<div class="overview-grid" id="overview-grid"></div>
+				</div>
+
+				<div id="chapter-page" style="display:none">
+					<div class="back-btn" onclick="showOverview()">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+							stroke-linecap="round" stroke-linejoin="round">
+							<polyline points="15 18 9 12 15 6" />
+						</svg>
+						返回总览
+					</div>
+					<div class="page-title" id="ch-title"></div>
+					<div class="page-sub" id="ch-sub"></div>
+					<div class="mindmap-wrap">
+						<svg id="mindmap-svg" width="100%" xmlns="http://www.w3.org/2000/svg"></svg>
+					</div>
+					<div class="panels">
+						<div class="panel">
+							<div class="tab-bar" id="code-tab-bar"></div>
+							<div class="panel-body" id="code-tabs-body"></div>
+						</div>
+						<div class="panel">
+							<div class="panel-header">
+								<div class="dot" style="background:#1D9E75"></div>
+								<h2>考点汇总</h2>
+							</div>
+							<div class="panel-body" id="exam-content"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			// ─────────────────────────────────────────────
+			//  Chapter data
+			// ─────────────────────────────────────────────
+			const chapters = [
+				// ══ Chapter 1 ══════════════════════════════
+				{
+					title: "第1章 线性表",
+					sub: "顺序表 · 单链表 · 双链表 · 循环链表",
+					icon: "📋",
+					iconBg: "#EEEDFE",
+					desc: "顺序表、单链表、双链表、循环链表的结构定义与增删查改",
+					nodes: [{
+							id: "root",
+							label: "线性表",
+							x: 278,
+							y: 28,
+							w: 100,
+							h: 36,
+							color: "purple",
+							root: true
+						},
+						{
+							id: "a1",
+							label: "顺序表",
+							x: 55,
+							y: 110,
+							w: 88,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "a2",
+							label: "单链表",
+							x: 192,
+							y: 110,
+							w: 88,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "a3",
+							label: "双链表",
+							x: 338,
+							y: 110,
+							w: 88,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "a4",
+							label: "循环链表",
+							x: 480,
+							y: 110,
+							w: 98,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "b1",
+							label: "随机存取O(1)",
+							x: 8,
+							y: 188,
+							w: 114,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b2",
+							label: "插入删除O(n)",
+							x: 8,
+							y: 220,
+							w: 114,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b3",
+							label: "头插法(逆序)",
+							x: 168,
+							y: 188,
+							w: 114,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b4",
+							label: "尾插法(顺序)",
+							x: 168,
+							y: 220,
+							w: 114,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b5",
+							label: "prior前驱指针",
+							x: 315,
+							y: 188,
+							w: 116,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b6",
+							label: "双向查找遍历",
+							x: 318,
+							y: 220,
+							w: 110,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b7",
+							label: "首尾相连",
+							x: 468,
+							y: 188,
+							w: 96,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b8",
+							label: "L->next==L判空",
+							x: 458,
+							y: 220,
+							w: 128,
+							h: 26,
+							color: "gray"
+						},
+					],
+					edges: [
+						["root", "a1"],
+						["root", "a2"],
+						["root", "a3"],
+						["root", "a4"],
+						["a1", "b1"],
+						["a1", "b2"],
+						["a2", "b3"],
+						["a2", "b4"],
+						["a3", "b5"],
+						["a3", "b6"],
+						["a4", "b7"],
+						["a4", "b8"]
+					],
+					codes: [{
+							label: "顺序表",
+							code: `// ── 顺序表 (SqList) ──────────────────────────
+#define MaxSize 50
+typedef struct {
+    int data[MaxSize];
+    int length;
+} SqList;
+
+// 初始化
+void InitList(SqList &L) { L.length = 0; }
+
+// 按位查找（O(1)）
+int GetElem(SqList L, int i) {
+    return L.data[i-1]; // 下标从0，位序从1
+}
+
+// 按值查找（O(n)）
+int LocateElem(SqList L, int e) {
+    for(int i = 0; i < L.length; i++)
+        if(L.data[i] == e) return i+1;
+    return 0;
+}
+
+// 插入（在第i个位置插入e，O(n)）
+bool ListInsert(SqList &L, int i, int e) {
+    if(i<1 || i>L.length+1 || L.length==MaxSize)
+        return false;
+    for(int j = L.length; j >= i; j--)
+        L.data[j] = L.data[j-1]; // 后移
+    L.data[i-1] = e;
+    L.length++;
+    return true;
+}
+
+// 删除第i个元素（O(n)）
+bool ListDelete(SqList &L, int i, int &e) {
+    if(i<1 || i>L.length) return false;
+    e = L.data[i-1];
+    for(int j = i; j < L.length; j++)
+        L.data[j-1] = L.data[j]; // 前移
+    L.length--;
+    return true;
+}`
+						},
+						{
+							label: "单链表",
+							code: `// ── 单链表 (LinkList) ────────────────────────
+typedef struct LNode {
+    int data;
+    struct LNode *next;
+} LNode, *LinkList;
+
+// 初始化（带头结点）
+LinkList InitList() {
+    LinkList L = (LinkList)malloc(sizeof(LNode));
+    L->next = NULL;
+    return L;
+}
+
+// 头插法建立（结果逆序）
+LinkList CreateList_H(int a[], int n) {
+    LinkList L = InitList();
+    for(int i = 0; i < n; i++) {
+        LNode *p = (LNode*)malloc(sizeof(LNode));
+        p->data = a[i];
+        p->next = L->next;
+        L->next = p;       // 插在头结点之后
+    }
+    return L;
+}
+
+// 尾插法建立（结果顺序）
+LinkList CreateList_T(int a[], int n) {
+    LinkList L = InitList();
+    LNode *r = L;          // r始终指向表尾
+    for(int i = 0; i < n; i++) {
+        LNode *p = (LNode*)malloc(sizeof(LNode));
+        p->data = a[i];
+        r->next = p; r = p;
+    }
+    r->next = NULL;
+    return L;
+}
+
+// 按序号查找第i个结点（O(n)）
+LNode* GetElem(LinkList L, int i) {
+    if(i == 0) return L;   // 返回头结点
+    LNode *p = L->next; int j = 1;
+    while(p && j < i) { p = p->next; j++; }
+    return p;              // i越界返回NULL
+}
+
+// 按值查找（O(n)）
+LNode* LocateElem(LinkList L, int e) {
+    LNode *p = L->next;
+    while(p && p->data != e) p = p->next;
+    return p;
+}
+
+// 在第i个位置之前插入e（O(n)）
+bool ListInsert(LinkList L, int i, int e) {
+    LNode *p = GetElem(L, i-1); // 找第i-1个
+    if(!p) return false;
+    LNode *s = (LNode*)malloc(sizeof(LNode));
+    s->data = e;
+    s->next = p->next;
+    p->next = s;
+    return true;
+}
+
+// 删除第i个结点（O(n)）
+bool ListDelete(LinkList L, int i, int &e) {
+    LNode *p = GetElem(L, i-1);
+    if(!p || !p->next) return false;
+    LNode *q = p->next;
+    e = q->data;
+    p->next = q->next;
+    free(q);
+    return true;
+}
+
+// 在指定结点p之后插入s（O(1)，后插操作）
+void InsertNextNode(LNode *p, LNode *s) {
+    s->next = p->next;
+    p->next = s;
+}
+
+// 删除p的后继结点（O(1)）
+void DeleteNextNode(LNode *p) {
+    if(!p->next) return;
+    LNode *q = p->next;
+    p->next = q->next;
+    free(q);
+}
+
+// 求链表长度
+int ListLength(LinkList L) {
+    int cnt = 0;
+    LNode *p = L->next;
+    while(p) { cnt++; p = p->next; }
+    return cnt;
+}`
+						},
+						{
+							label: "双链表",
+							code: `// ── 双链表 (DLinkList) ──────────────────────
+typedef struct DNode {
+    int data;
+    struct DNode *prior, *next;
+} DNode, *DLinkList;
+
+// 初始化
+DLinkList InitDList() {
+    DLinkList L = (DLinkList)malloc(sizeof(DNode));
+    L->prior = NULL;
+    L->next  = NULL;
+    return L;
+}
+
+// 在p结点之后插入s（O(1)）
+bool InsertNextDNode(DNode *p, DNode *s) {
+    if(!p || !s) return false;
+    s->next  = p->next;
+    s->prior = p;
+    if(p->next) p->next->prior = s; // 修改后继的prior
+    p->next  = s;
+    return true;
+}
+
+// 删除p的后继结点（O(1)）
+bool DeleteNextDNode(DNode *p) {
+    if(!p || !p->next) return false;
+    DNode *q = p->next;
+    if(q->next) q->next->prior = p;
+    p->next = q->next;
+    free(q);
+    return true;
+}
+
+// 销毁双链表
+void DestroyDList(DLinkList &L) {
+    while(L->next) DeleteNextDNode(L);
+    free(L); L = NULL;
+}`
+						},
+						{
+							label: "循环链表",
+							code: `// ── 循环单链表 ───────────────────────────────
+// 头结点的next指向自身：L->next = L（空表）
+
+// 判空
+bool Empty(LinkList L) { return L->next == L; }
+
+// 判断p是否为表尾
+bool isTail(LinkList L, LNode *p) {
+    return p->next == L;
+}
+
+// 合并两个循环单链表（La的尾接Lb）
+LinkList Merge(LinkList La, LinkList Lb) {
+    LNode *p = La->next;       // 保存La的首元结点
+    // 找La的尾结点
+    LNode *tail = La;
+    while(tail->next != La) tail = tail->next;
+    tail->next = Lb->next;     // La尾→Lb首
+    // 找Lb尾
+    LNode *tail2 = Lb;
+    while(tail2->next != Lb) tail2 = tail2->next;
+    tail2->next = p;           // Lb尾→La首
+    free(Lb);                  // 释放Lb头结点
+    return La;
+}
+
+// ── 循环双链表 ───────────────────────────────
+// 头结点：L->prior = L; L->next = L（空表）
+typedef struct DNode {
+    int data;
+    struct DNode *prior, *next;
+} DNode, *CDLinkList;
+
+CDLinkList InitCDList() {
+    CDLinkList L = (CDLinkList)malloc(sizeof(DNode));
+    L->prior = L; L->next = L;
+    return L;
+}
+
+bool CEmpty(CDLinkList L) { return L->next == L; }
+
+// 在p之后插入s
+void InsertNext(DNode *p, DNode *s) {
+    s->next  = p->next;
+    s->prior = p;
+    p->next->prior = s;   // 循环链表p->next必然存在
+    p->next  = s;
+}
+
+// 删除p的后继
+void DeleteNext(DNode *p) {
+    DNode *q = p->next;
+    q->next->prior = p;
+    p->next = q->next;
+    free(q);
+}`
+						},
+					],
+					exams: [{
+							q: "顺序表与链表的比较",
+							tags: ["高频", "选择"],
+							a: "顺序表支持随机存取O(1)，但插入删除O(n)，需要连续空间；链表插入删除O(1)（已知前驱），查找O(n)，离散存储灵活但有指针开销。"
+						},
+						{
+							q: "头插法与尾插法区别",
+							tags: ["中频", "填空"],
+							a: "头插法建立链表结果与输入顺序相反（逆序）；尾插法结果与输入顺序相同（顺序）。常被考查逆置链表时使用头插法。"
+						},
+						{
+							q: "链表判断是否有环（Floyd判圈）",
+							tags: ["算法题", "高频"],
+							a: "快慢指针：slow走1步，fast走2步，相遇则有环。找入口：相遇后一指针回头，两指针同速走，再次相遇点即为环入口。"
+						},
+						{
+							q: "静态链表",
+							tags: ["选择题"],
+							a: "用数组模拟链表，next域存数组下标而非指针，适合无指针的语言。游标实现，不需要malloc/free，下标0做头结点或游标链头。"
+						},
+						{
+							q: "在p结点前插入新结点的技巧",
+							tags: ["高频", "大题"],
+							a: "先在p后插入s（O(1)），再交换p与s的data域，即可实现O(1)前插，避免遍历找前驱。"
+						},
+					]
+				},
+
+				// ══ Chapter 2 ══════════════════════════════
+				{
+					title: "第2章 栈与队列",
+					sub: "顺序栈 · 链栈 · 循环队列 · 双端队列",
+					icon: "📦",
+					iconBg: "#E1F5EE",
+					desc: "栈的应用、顺序栈、链栈、循环队列、双端队列",
+					nodes: [{
+							id: "root",
+							label: "栈与队列",
+							x: 262,
+							y: 28,
+							w: 118,
+							h: 36,
+							color: "teal",
+							root: true
+						},
+						{
+							id: "a1",
+							label: "栈",
+							x: 115,
+							y: 110,
+							w: 70,
+							h: 30,
+							color: "purple"
+						},
+						{
+							id: "a2",
+							label: "队列",
+							x: 386,
+							y: 110,
+							w: 78,
+							h: 30,
+							color: "amber"
+						},
+						{
+							id: "b1",
+							label: "顺序栈",
+							x: 38,
+							y: 188,
+							w: 88,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b2",
+							label: "链栈",
+							x: 142,
+							y: 188,
+							w: 72,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b3",
+							label: "LIFO后进先出",
+							x: 30,
+							y: 220,
+							w: 118,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b4",
+							label: "表达式/括号",
+							x: 140,
+							y: 220,
+							w: 96,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b5",
+							label: "顺序队列",
+							x: 316,
+							y: 188,
+							w: 94,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b6",
+							label: "循环队列",
+							x: 424,
+							y: 188,
+							w: 94,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b7",
+							label: "FIFO先进先出",
+							x: 312,
+							y: 220,
+							w: 118,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b8",
+							label: "双端队列",
+							x: 424,
+							y: 220,
+							w: 94,
+							h: 26,
+							color: "gray"
+						},
+					],
+					edges: [
+						["root", "a1"],
+						["root", "a2"],
+						["a1", "b1"],
+						["a1", "b2"],
+						["a1", "b3"],
+						["a1", "b4"],
+						["a2", "b5"],
+						["a2", "b6"],
+						["a2", "b7"],
+						["a2", "b8"]
+					],
+					codes: [{
+							label: "顺序栈",
+							code: `// ── 顺序栈 (SqStack) ────────────────────────
+#define MaxSize 50
+typedef struct {
+    int data[MaxSize];
+    int top;   // 初始top=-1（空栈）
+} SqStack;
+
+void InitStack(SqStack &S) { S.top = -1; }
+bool StackEmpty(SqStack S) { return S.top == -1; }
+bool StackFull (SqStack S) { return S.top == MaxSize-1; }
+
+bool Push(SqStack &S, int x) {
+    if(StackFull(S)) return false;
+    S.data[++S.top] = x;   // 先加再赋值
+    return true;
+}
+
+bool Pop(SqStack &S, int &x) {
+    if(StackEmpty(S)) return false;
+    x = S.data[S.top--];   // 先取再减
+    return true;
+}
+
+bool GetTop(SqStack S, int &x) {
+    if(StackEmpty(S)) return false;
+    x = S.data[S.top];
+    return true;
+}
+
+// 共享栈（两栈共享一个数组，分别从两端增长）
+typedef struct {
+    int data[MaxSize];
+    int top0;  // 栈0从左端增长，初始-1
+    int top1;  // 栈1从右端增长，初始MaxSize
+} ShStack;
+
+void InitShStack(ShStack &S) {
+    S.top0 = -1; S.top1 = MaxSize;
+}
+// 栈满条件：top0+1 == top1
+
+bool ShPush(ShStack &S, int x, int stk) {
+    if(S.top0+1 == S.top1) return false; // 满
+    if(stk==0) S.data[++S.top0] = x;
+    else       S.data[--S.top1] = x;
+    return true;
+}`
+						},
+						{
+							label: "链栈",
+							code: `// ── 链栈 (不带头结点) ───────────────────────
+typedef struct SNode {
+    int data;
+    struct SNode *next;
+} SNode, *LiStack;
+
+// 初始化（top=NULL表示空栈）
+LiStack InitStack() { return NULL; }
+
+bool StackEmpty(LiStack top) { return top == NULL; }
+
+// 入栈（头插，O(1)）
+bool Push(LiStack &top, int x) {
+    SNode *s = (SNode*)malloc(sizeof(SNode));
+    if(!s) return false;
+    s->data = x;
+    s->next = top;
+    top = s;
+    return true;
+}
+
+// 出栈（O(1)）
+bool Pop(LiStack &top, int &x) {
+    if(StackEmpty(top)) return false;
+    SNode *p = top;
+    x = p->data;
+    top = p->next;
+    free(p);
+    return true;
+}
+
+bool GetTop(LiStack top, int &x) {
+    if(StackEmpty(top)) return false;
+    x = top->data;
+    return true;
+}`
+						},
+						{
+							label: "顺序队列",
+							code: `// ── 循环队列 (SqQueue) ──────────────────────
+#define MaxSize 50
+typedef struct {
+    int data[MaxSize];
+    int front, rear;
+    // front指队头元素，rear指队尾下一位置
+} SqQueue;
+
+void InitQueue(SqQueue &Q) { Q.front = Q.rear = 0; }
+bool QueueEmpty(SqQueue Q) { return Q.front == Q.rear; }
+// 判满：牺牲一个存储单元区分满/空
+bool QueueFull(SqQueue Q) {
+    return (Q.rear+1) % MaxSize == Q.front;
+}
+// 队列长度
+int QueueLength(SqQueue Q) {
+    return (Q.rear - Q.front + MaxSize) % MaxSize;
+}
+
+bool EnQueue(SqQueue &Q, int x) {
+    if(QueueFull(Q)) return false;
+    Q.data[Q.rear] = x;
+    Q.rear = (Q.rear+1) % MaxSize;
+    return true;
+}
+
+bool DeQueue(SqQueue &Q, int &x) {
+    if(QueueEmpty(Q)) return false;
+    x = Q.data[Q.front];
+    Q.front = (Q.front+1) % MaxSize;
+    return true;
+}
+
+bool GetHead(SqQueue Q, int &x) {
+    if(QueueEmpty(Q)) return false;
+    x = Q.data[Q.front];
+    return true;
+}
+
+// 另一种判满方案：用size计数器
+typedef struct {
+    int data[MaxSize];
+    int front, rear, size;
+} SqQueue2;
+// 判满：size == MaxSize；判空：size == 0`
+						},
+						{
+							label: "链队列",
+							code: `// ── 链式队列 (LinkQueue) ────────────────────
+typedef struct QNode {
+    int data;
+    struct QNode *next;
+} QNode;
+
+typedef struct {
+    QNode *front, *rear; // 带头结点
+} LinkQueue;
+
+void InitQueue(LinkQueue &Q) {
+    Q.front = Q.rear = (QNode*)malloc(sizeof(QNode));
+    Q.front->next = NULL;
+}
+
+bool QueueEmpty(LinkQueue Q) {
+    return Q.front == Q.rear;
+}
+
+void EnQueue(LinkQueue &Q, int x) {
+    QNode *s = (QNode*)malloc(sizeof(QNode));
+    s->data = x; s->next = NULL;
+    Q.rear->next = s;
+    Q.rear = s;
+}
+
+bool DeQueue(LinkQueue &Q, int &x) {
+    if(QueueEmpty(Q)) return false;
+    QNode *p = Q.front->next;
+    x = p->data;
+    Q.front->next = p->next;
+    if(Q.rear == p) Q.rear = Q.front; // 删除最后一个结点
+    free(p);
+    return true;
+}
+
+void DestroyQueue(LinkQueue &Q) {
+    while(Q.front) {
+        QNode *p = Q.front->next;
+        free(Q.front); Q.front = p;
+    }
+}`
+						},
+						{
+							label: "栈的应用",
+							code: `// ── 括号匹配（栈应用）───────────────────────
+bool BracketMatch(char s[], int n) {
+    SqStack st; InitStack(st);
+    for(int i = 0; i < n; i++) {
+        char c = s[i];
+        if(c=='(' || c=='[' || c=='{')
+            Push(st, c);
+        else {
+            if(StackEmpty(st)) return false;
+            int top; GetTop(st, top);
+            if((c==')' && top=='(') ||
+               (c==']' && top=='[') ||
+               (c=='}' && top=='{'))
+                Pop(st, top);
+            else return false;
+        }
+    }
+    return StackEmpty(st); // 栈空才合法
+}
+
+// ── 中缀转后缀（优先级栈）───────────────────
+// 规则：遇操作数直接输出；遇运算符，弹出栈中
+// 优先级>=当前的符号，再将当前符号压栈；
+// 遇'('压栈，遇')'弹到对应'('
+int priority(char c) {
+    if(c=='+' || c=='-') return 1;
+    if(c=='*' || c=='/') return 2;
+    return 0; // '(' 返回0
+}
+
+// ── 递归（系统调用栈原理）───────────────────
+// 每次递归调用都会压入一个栈帧（活动记录），
+// 包含：局部变量、返回地址、参数
+// 递归深度 = 栈的最大深度`
+						},
+					],
+					exams: [{
+							q: "循环队列判满/判空条件",
+							tags: ["高频", "填空"],
+							a: "判空：Q.front==Q.rear；判满：(Q.rear+1)%MaxSize==Q.front（牺牲一个单元）。或用size计数器：size==0为空，size==MaxSize为满。"
+						},
+						{
+							q: "栈的经典应用场景",
+							tags: ["高频"],
+							a: "①括号匹配 ②中缀→后缀表达式（逆波兰）③表达式求值 ④函数调用（调用栈/活动记录）⑤递归非递归化 ⑥DFS深度优先遍历 ⑦浏览器前进/后退"
+						},
+						{
+							q: "共享栈的满栈条件",
+							tags: ["选择题"],
+							a: "两个栈共享数组，top0从0增长，top1从MaxSize-1减小。满条件：top0+1==top1，即两栈栈顶相遇。"
+						},
+						{
+							q: "双端队列输出序列判断",
+							tags: ["中频", "选择"],
+							a: "输入受限的双端队列（只能从一端入）比栈多一种出队方向，输出序列种类比栈多。考题常给出入队顺序，判断哪种出队顺序不可能。"
+						},
+						{
+							q: "卡特兰数与出栈序列",
+							tags: ["选择题"],
+							a: "n个元素进栈，出栈序列数 = C(2n,n)/(n+1)，即第n个卡特兰数。n=3时有5种，n=4时有14种。"
+						},
+					]
+				},
+
+				// ══ Chapter 3 ══════════════════════════════
+				{
+					title: "第3章 串",
+					sub: "串的定义 · 模式匹配 · KMP · next数组",
+					icon: "🔤",
+					iconBg: "#FAEEDA",
+					desc: "KMP算法、模式匹配、next/nextval数组推导、串的存储结构",
+					nodes: [{
+							id: "root",
+							label: "串",
+							x: 292,
+							y: 28,
+							w: 78,
+							h: 36,
+							color: "amber",
+							root: true
+						},
+						{
+							id: "a1",
+							label: "存储结构",
+							x: 80,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "purple"
+						},
+						{
+							id: "a2",
+							label: "基本操作",
+							x: 232,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "a3",
+							label: "模式匹配",
+							x: 380,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "coral"
+						},
+						{
+							id: "b1",
+							label: "定长顺序串",
+							x: 22,
+							y: 188,
+							w: 106,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b2",
+							label: "堆分配存储",
+							x: 22,
+							y: 220,
+							w: 106,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b3",
+							label: "StrCompare",
+							x: 178,
+							y: 188,
+							w: 106,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b4",
+							label: "Concat/SubStr",
+							x: 174,
+							y: 220,
+							w: 116,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b5",
+							label: "BF朴素O(mn)",
+							x: 330,
+							y: 188,
+							w: 116,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b6",
+							label: "KMP O(m+n)",
+							x: 334,
+							y: 220,
+							w: 108,
+							h: 26,
+							color: "gray"
+						},
+					],
+					edges: [
+						["root", "a1"],
+						["root", "a2"],
+						["root", "a3"],
+						["a1", "b1"],
+						["a1", "b2"],
+						["a2", "b3"],
+						["a2", "b4"],
+						["a3", "b5"],
+						["a3", "b6"]
+					],
+					codes: [{
+							label: "串的定义",
+							code: `// ── 定长顺序串 ──────────────────────────────
+#define MAXLEN 255
+typedef struct {
+    char ch[MAXLEN+1]; // ch[0]存串长（王道写法）
+    int  length;
+} SString;
+
+// ── 堆分配存储串 ─────────────────────────────
+typedef struct {
+    char *ch;   // 动态分配
+    int   length;
+} HString;
+
+bool StrAssign(HString &T, const char *chars) {
+    if(T.ch) free(T.ch);
+    int len = strlen(chars);
+    if(len == 0) { T.ch = NULL; T.length = 0; return true; }
+    T.ch = (char*)malloc(sizeof(char)*len);
+    for(int i = 0; i < len; i++) T.ch[i] = chars[i];
+    T.length = len;
+    return true;
+}
+
+// 求串长
+int StrLength(SString S) { return S.length; }
+
+// 比较（返回<0、0、>0）
+int StrCompare(SString S, SString T) {
+    for(int i = 1; i <= S.length && i <= T.length; i++) {
+        if(S.ch[i] != T.ch[i]) return S.ch[i] - T.ch[i];
+    }
+    return S.length - T.length;
+}
+
+// 拼接
+bool Concat(SString &T, SString S1, SString S2) {
+    if(S1.length + S2.length > MAXLEN) return false;
+    for(int i = 1; i <= S1.length; i++) T.ch[i] = S1.ch[i];
+    for(int i = 1; i <= S2.length; i++) T.ch[S1.length+i] = S2.ch[i];
+    T.length = S1.length + S2.length;
+    return true;
+}
+
+// 求子串 Sub = S[pos..pos+len-1]
+bool SubString(SString &Sub, SString S, int pos, int len) {
+    if(pos<1 || pos>S.length || len<0 || pos+len-1>S.length)
+        return false;
+    for(int i = 1; i <= len; i++) Sub.ch[i] = S.ch[pos+i-1];
+    Sub.length = len;
+    return true;
+}`
+						},
+						{
+							label: "KMP算法",
+							code: `// ── KMP字符串匹配 ────────────────────────────
+// 说明：字符串下标均从1开始，ch[0]存串长
+
+// 求next数组（最长相同前后缀长度+1）
+void get_next(SString T, int next[]) {
+    int i = 1, j = 0;
+    next[1] = 0;
+    while(i < T.length) {
+        if(j==0 || T.ch[i]==T.ch[j]) {
+            i++; j++;
+            next[i] = j;      // 未优化版本
+        } else {
+            j = next[j];      // 回溯
+        }
+    }
+}
+
+// 求nextval（优化版next，消除多余回退）
+void get_nextval(SString T, int nextval[]) {
+    int i = 1, j = 0;
+    nextval[1] = 0;
+    while(i < T.length) {
+        if(j==0 || T.ch[i]==T.ch[j]) {
+            i++; j++;
+            if(T.ch[i] != T.ch[j])
+                nextval[i] = j;
+            else
+                nextval[i] = nextval[j]; // 优化
+        } else {
+            j = nextval[j];
+        }
+    }
+}
+
+// KMP匹配（主串S中找模式串T）
+int KMP(SString S, SString T, int next[]) {
+    int i = 1, j = 1;
+    while(i<=S.length && j<=T.length) {
+        if(j==0 || S.ch[i]==T.ch[j]) {
+            i++; j++;      // 继续比较后继字符
+        } else {
+            j = next[j];   // 模式串右滑，i不变
+        }
+    }
+    if(j > T.length) return i - T.length; // 匹配成功
+    return 0;              // 失配
+}
+
+/* 手算next举例：T = "ababc"（下标1~5）
+   i:    1  2  3  4  5
+   T:    a  b  a  b  c
+   next: 0  1  1  2  3
+   含义：next[j]=k，模式串j位失配，j回退到k位  */
+
+/* 手算nextval举例：T = "ababc"
+   nextval: 0  1  0  1  3              */`
+						},
+					],
+					exams: [{
+							q: "KMP算法核心思想",
+							tags: ["高频", "大题"],
+							a: "利用已匹配前缀信息，通过next数组使模式串尽量少回退，主串指针i永不后退。失配时j=next[j]，时间O(m+n)，优于BF的O(mn)。"
+						},
+						{
+							q: "next数组手算方法",
+							tags: ["高频", "必考"],
+							a: "next[1]=0，next[2]=1固定。对j≥3：找T[1..j-1]中最长的相等前缀与后缀的长度k，next[j]=k+1。若无相等前后缀则next[j]=1。"
+						},
+						{
+							q: "nextval与next的区别",
+							tags: ["中频"],
+							a: "nextval在next基础上，当T[j]==T[next[j]]时，nextval[j]=nextval[next[j]]，消除比较后必然再次失配的无效回退，匹配效率更高。"
+						},
+						{
+							q: "朴素BF与KMP算法复杂度比较",
+							tags: ["选择"],
+							a: "BF：O(mn)，主串指针可能回溯；KMP：O(m+n)，主串不回溯是核心。预处理next数组O(m)，匹配O(n)。稀疏字母表（如DNA）KMP优势明显。"
+						},
+					]
+				},
+
+				// ══ Chapter 4 ══════════════════════════════
+				{
+					title: "第4章 树与二叉树",
+					sub: "二叉树性质 · 遍历 · 线索二叉树 · 哈夫曼树",
+					icon: "🌳",
+					iconBg: "#FAECE7",
+					desc: "遍历算法、线索二叉树、哈夫曼树、树与森林的转换",
+					nodes: [{
+							id: "root",
+							label: "树与二叉树",
+							x: 252,
+							y: 28,
+							w: 128,
+							h: 36,
+							color: "coral",
+							root: true
+						},
+						{
+							id: "a1",
+							label: "二叉树性质",
+							x: 45,
+							y: 110,
+							w: 104,
+							h: 30,
+							color: "purple"
+						},
+						{
+							id: "a2",
+							label: "遍历算法",
+							x: 220,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "a3",
+							label: "线索二叉树",
+							x: 380,
+							y: 110,
+							w: 108,
+							h: 30,
+							color: "amber"
+						},
+						{
+							id: "a4",
+							label: "哈夫曼树",
+							x: 526,
+							y: 110,
+							w: 102,
+							h: 30,
+							color: "green"
+						},
+						{
+							id: "b1",
+							label: "n0=n2+1",
+							x: 8,
+							y: 188,
+							w: 92,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b2",
+							label: "完全二叉树",
+							x: 8,
+							y: 220,
+							w: 104,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b3",
+							label: "前/中/后序",
+							x: 186,
+							y: 188,
+							w: 100,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b4",
+							label: "层序(队列)",
+							x: 186,
+							y: 220,
+							w: 100,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b5",
+							label: "中序线索化",
+							x: 348,
+							y: 188,
+							w: 108,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b6",
+							label: "前驱后继O(1)",
+							x: 344,
+							y: 220,
+							w: 120,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b7",
+							label: "最优编码",
+							x: 500,
+							y: 188,
+							w: 94,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b8",
+							label: "WPL最小",
+							x: 503,
+							y: 220,
+							w: 88,
+							h: 26,
+							color: "gray"
+						},
+					],
+					edges: [
+						["root", "a1"],
+						["root", "a2"],
+						["root", "a3"],
+						["root", "a4"],
+						["a1", "b1"],
+						["a1", "b2"],
+						["a2", "b3"],
+						["a2", "b4"],
+						["a3", "b5"],
+						["a3", "b6"],
+						["a4", "b7"],
+						["a4", "b8"]
+					],
+					codes: [{
+							label: "二叉树定义",
+							code: `// ── 二叉链表结点 ─────────────────────────────
+typedef struct BTNode {
+    int data;
+    struct BTNode *lchild, *rchild;
+} BTNode, *BiTree;
+
+// 线索二叉树结点（ltag/rtag区分孩子与线索）
+typedef struct TNode {
+    int data;
+    struct TNode *lchild, *rchild;
+    int ltag, rtag; // 0=孩子, 1=线索(前驱/后继)
+} TNode, *TBiTree;
+
+// 顺序存储（完全二叉树/堆）
+// 编号i的结点：父=i/2，左子=2i，右子=2i+1`
+						},
+						{
+							label: "遍历算法",
+							code: `// ── 先序遍历（递归）── 根-左-右 ─────────────
+void PreOrder(BiTree T) {
+    if(T) {
+        printf("%d ", T->data);
+        PreOrder(T->lchild);
+        PreOrder(T->rchild);
+    }
+}
+// 中序：左-根-右  后序：左-右-根（同结构略）
+
+// ── 中序遍历（非递归，用栈）─────────────────
+void InOrder_NR(BiTree T) {
+    SqStack S; InitStack(S); BiTree p = T;
+    while(p || !StackEmpty(S)) {
+        if(p) { Push(S, (int)p); p = p->lchild; }
+        else {
+            Pop(S, (int&)p);
+            printf("%d ", p->data); // 访问
+            p = p->rchild;
+        }
+    }
+}
+
+// ── 层序遍历（BFS，队列）─────────────────────
+void LevelOrder(BiTree T) {
+    if(!T) return;
+    // 使用链式队列存指针
+    BiTree Q[100]; int front=0, rear=0;
+    Q[rear++] = T;
+    while(front != rear) {
+        BiTree p = Q[front++];
+        printf("%d ", p->data);
+        if(p->lchild) Q[rear++] = p->lchild;
+        if(p->rchild) Q[rear++] = p->rchild;
+    }
+}
+
+// ── 求树高 ───────────────────────────────────
+int Height(BiTree T) {
+    if(!T) return 0;
+    int lh = Height(T->lchild);
+    int rh = Height(T->rchild);
+    return (lh>rh?lh:rh) + 1;
+}
+
+// ── 求结点数 ─────────────────────────────────
+int NodeCount(BiTree T) {
+    if(!T) return 0;
+    return 1 + NodeCount(T->lchild) + NodeCount(T->rchild);
+}
+
+// ── 由前序+中序序列还原二叉树 ───────────────
+// pre[pl..pr]: 前序子区间  in[il..ir]: 中序子区间
+BiTree Build(int pre[], int in[], int pl, int pr, int il, int ir) {
+    if(pl > pr) return NULL;
+    BTNode *root = (BTNode*)malloc(sizeof(BTNode));
+    root->data = pre[pl];          // 前序首元素为根
+    int k = il;
+    while(in[k] != pre[pl]) k++;  // 在中序中找根位置
+    int lenL = k - il;             // 左子树长度
+    root->lchild = Build(pre, in, pl+1, pl+lenL, il, k-1);
+    root->rchild = Build(pre, in, pl+lenL+1, pr, k+1, ir);
+    return root;
+}`
+						},
+						{
+							label: "线索二叉树",
+							code: `// ── 中序线索化 ───────────────────────────────
+TNode *pre = NULL; // 全局前驱指针
+
+void InThread(TBiTree p) {
+    if(!p) return;
+    InThread(p->lchild);
+    // 处理当前结点
+    if(!p->lchild) { p->ltag=1; p->lchild=pre; } // 左线索→前驱
+    if(pre && !pre->rchild) { pre->rtag=1; pre->rchild=p; } // 右线索→后继
+    pre = p;
+    InThread(p->rchild);
+}
+
+// 建立中序线索二叉树（增加头结点）
+TBiTree CreateInThread(TBiTree T) {
+    TNode *head = (TNode*)malloc(sizeof(TNode));
+    head->ltag=0; head->rtag=1;
+    head->rchild = head;           // 头结点右线索指向自身
+    if(!T) { head->lchild = head; return head; }
+    head->lchild = T;
+    pre = head;
+    InThread(T);
+    pre->rchild = head;            // 最后一个结点右线索→头结点
+    pre->rtag = 1;
+    head->rchild = pre;
+    return head;
+}
+
+// 中序线索树找中序后继（O(1)）
+TNode* NextNode(TNode *p) {
+    if(p->rtag == 0) {             // 有右孩子
+        p = p->rchild;
+        while(p->ltag == 0) p = p->lchild; // 找最左结点
+        return p;
+    }
+    return p->rchild;              // rtag==1，直接是后继线索
+}
+
+// 中序线索树上的中序遍历
+void InOrder_Thread(TBiTree head) {
+    TNode *p = head->lchild;       // 从头结点的lchild开始
+    while(p != head) {
+        while(p->ltag==0) p = p->lchild; // 找最左（中序第一）
+        printf("%d ", p->data);
+        while(p->rtag==1 && p->rchild!=head) {
+            p = p->rchild; printf("%d ", p->data);
+        }
+        p = p->rchild;
+    }
+}`
+						},
+						{
+							label: "哈夫曼树",
+							code: `// ── 哈夫曼树 (Huffman Tree) ─────────────────
+// 原理：每次选两个权值最小的结点合并，新结点=两者之和
+// WPL = Σ(叶子权值 × 叶子到根路径长度) 最小
+
+#define MaxSize 1000
+typedef struct {
+    int weight, parent, lchild, rchild;
+} HTNode, HuffmanTree[MaxSize];
+
+// 从 HT[1..n] 中找权值最小且parent=0的两个下标
+void Select(HuffmanTree HT, int n, int &s1, int &s2) {
+    int min1 = INT_MAX, min2 = INT_MAX;
+    s1 = s2 = -1;
+    for(int i = 1; i <= n; i++) {
+        if(HT[i].parent != 0) continue;
+        if(HT[i].weight < min1) {
+            min2=min1; s2=s1; min1=HT[i].weight; s1=i;
+        } else if(HT[i].weight < min2) {
+            min2=HT[i].weight; s2=i;
+        }
+    }
+}
+
+// 构造哈夫曼树（n个叶子共 2n-1 个结点）
+void CreateHuffmanTree(HuffmanTree HT, int w[], int n) {
+    int m = 2*n - 1;
+    for(int i = 1; i <= m; i++)
+        HT[i] = {i<=n?w[i-1]:0, 0, 0, 0};
+    for(int i = n+1; i <= m; i++) {
+        int s1, s2;
+        Select(HT, i-1, s1, s2);
+        HT[s1].parent = i; HT[s2].parent = i;
+        HT[i].lchild  = s1; HT[i].rchild  = s2;
+        HT[i].weight   = HT[s1].weight + HT[s2].weight;
+    }
+}
+
+// 求 WPL（带权路径长度），weight[]为叶子权值，n为叶子数
+int WPL(HuffmanTree HT, int n) {
+    int wpl = 0;
+    for(int i = 1; i <= n; i++) {
+        int p = HT[i].parent, depth = 0;
+        while(p) { p = HT[p].parent; depth++; }
+        wpl += HT[i].weight * depth;
+    }
+    return wpl;
+}
+
+// 求哈夫曼编码（从叶子向根回溯）
+void HuffmanCoding(HuffmanTree HT, int n) {
+    for(int i = 1; i <= n; i++) {
+        char code[100]; int start = 99; code[start] = '\0';
+        int cur = i, par = HT[i].parent;
+        while(par) {
+            code[--start] = (HT[par].lchild==cur) ? '0' : '1';
+            cur = par; par = HT[par].parent;
+        }
+        printf("叶子%d的编码: %s\n", HT[i].weight, &code[start]);
+    }
+}`
+						},
+					],
+					exams: [{
+							q: "二叉树重要性质",
+							tags: ["高频", "选择"],
+							a: "①第i层最多2^(i-1)个节点 ②高度h的二叉树最多2^h-1个节点 ③n0=n2+1（叶子数=度为2的节点数+1） ④完全二叉树n个节点，高度=⌈log₂(n+1)⌉"
+						},
+						{
+							q: "由遍历序列唯一确定二叉树",
+							tags: ["高频", "大题"],
+							a: "必须已知中序序列才能唯一确定。前序首元素/后序末元素为根，在中序中找根位置分左右子树，递归还原。仅知前序+后序无法唯一确定（左右子树可能互换）。"
+						},
+						{
+							q: "完全二叉树顺序存储性质",
+							tags: ["高频", "选择"],
+							a: "编号i的节点（下标从1）：父=⌊i/2⌋，左子=2i，右子=2i+1。i≤⌊n/2⌋为分支节点，i>⌊n/2⌋为叶子节点。"
+						},
+						{
+							q: "哈夫曼树构造与WPL",
+							tags: ["大题", "必考"],
+							a: "每次选两个最小权值节点合并，新节点=两者权值之和，共进行n-1次合并。WPL=∑wi×li，哈夫曼树WPL是所有前缀编码树中最小的。"
+						},
+						{
+							q: "线索二叉树的优势",
+							tags: ["中频"],
+							a: "n个节点的二叉链表有n+1个空指针，线索化后这些空指针存前驱/后继信息，使在线索树上的遍历无需栈，O(1)找前驱后继。"
+						},
+					]
+				},
+
+				// ══ Chapter 5 ══════════════════════════════
+				{
+					title: "第5章 图",
+					sub: "图的存储 · DFS/BFS · 最短路径 · 最小生成树",
+					icon: "🕸️",
+					iconBg: "#E6F1FB",
+					desc: "BFS/DFS遍历、Dijkstra、Floyd、Prim、Kruskal、拓扑排序",
+					nodes: [{
+							id: "root",
+							label: "图",
+							x: 296,
+							y: 28,
+							w: 72,
+							h: 36,
+							color: "blue",
+							root: true
+						},
+						{
+							id: "a1",
+							label: "存储结构",
+							x: 58,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "purple"
+						},
+						{
+							id: "a2",
+							label: "图的遍历",
+							x: 214,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "a3",
+							label: "最短路径",
+							x: 358,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "amber"
+						},
+						{
+							id: "a4",
+							label: "生成树",
+							x: 490,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "green"
+						},
+						{
+							id: "b1",
+							label: "邻接矩阵",
+							x: 12,
+							y: 188,
+							w: 96,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b2",
+							label: "邻接表",
+							x: 118,
+							y: 188,
+							w: 82,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b3",
+							label: "DFS(递归/栈)",
+							x: 180,
+							y: 188,
+							w: 116,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b4",
+							label: "BFS(队列)",
+							x: 182,
+							y: 220,
+							w: 100,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b5",
+							label: "Dijkstra",
+							x: 328,
+							y: 188,
+							w: 96,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b6",
+							label: "Floyd",
+							x: 330,
+							y: 220,
+							w: 80,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b7",
+							label: "Prim",
+							x: 460,
+							y: 188,
+							w: 72,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b8",
+							label: "Kruskal",
+							x: 456,
+							y: 220,
+							w: 88,
+							h: 26,
+							color: "gray"
+						},
+					],
+					edges: [
+						["root", "a1"],
+						["root", "a2"],
+						["root", "a3"],
+						["root", "a4"],
+						["a1", "b1"],
+						["a1", "b2"],
+						["a2", "b3"],
+						["a2", "b4"],
+						["a3", "b5"],
+						["a3", "b6"],
+						["a4", "b7"],
+						["a4", "b8"]
+					],
+					codes: [{
+							label: "图的存储",
+							code: `// ── 邻接矩阵 ─────────────────────────────────
+#define MaxV 100
+#define INF  0x3f3f3f3f
+typedef struct {
+    int vex[MaxV];
+    int edge[MaxV][MaxV]; // 无边=INF；无权图用0/1
+    int vexnum, arcnum;
+} MGraph;
+
+// 初始化无向图
+void InitMGraph(MGraph &G, int n) {
+    G.vexnum = n; G.arcnum = 0;
+    for(int i=0;i<n;i++) for(int j=0;j<n;j++)
+        G.edge[i][j] = (i==j) ? 0 : INF;
+}
+
+// 添加无向边
+void AddEdge(MGraph &G, int u, int v, int w) {
+    G.edge[u][v] = G.edge[v][u] = w; G.arcnum++;
+}
+
+// ── 邻接表 ───────────────────────────────────
+typedef struct ArcNode {
+    int adjvex;              // 邻接顶点编号
+    int weight;
+    struct ArcNode *next;
+} ArcNode;
+
+typedef struct VNode {
+    int data;                // 顶点数据
+    ArcNode *first;          // 边链表头指针
+} VNode, AdjList[MaxV];
+
+typedef struct {
+    AdjList vertices;
+    int vexnum, arcnum;
+} ALGraph;
+
+// 添加有向边 u→v
+void AddArc(ALGraph &G, int u, int v, int w) {
+    ArcNode *p = (ArcNode*)malloc(sizeof(ArcNode));
+    p->adjvex = v; p->weight = w;
+    p->next = G.vertices[u].first;
+    G.vertices[u].first = p;
+    G.arcnum++;
+}`
+						},
+						{
+							label: "BFS/DFS",
+							code: `// ── DFS 深度优先遍历（邻接矩阵）────────────
+bool visited[MaxV];
+
+void DFS(MGraph G, int v) {
+    visited[v] = true;
+    printf("%d ", v);
+    for(int w=0; w<G.vexnum; w++) {
+        if(G.edge[v][w]!=INF && !visited[w])
+            DFS(G, w);
+    }
+}
+
+// DFS 非递归版（用栈模拟）
+void DFS_NR(MGraph G, int v) {
+    int stk[MaxV], top=-1;
+    visited[v]=true; stk[++top]=v;
+    while(top!=-1) {
+        int u = stk[top--];
+        printf("%d ", u);
+        for(int w=G.vexnum-1; w>=0; w--) // 逆序保持和递归相同顺序
+            if(G.edge[u][w]!=INF && !visited[w]) {
+                visited[w]=true; stk[++top]=w;
+            }
+    }
+}
+
+// ── BFS 广度优先遍历 ─────────────────────────
+void BFS(MGraph G, int v) {
+    int Q[MaxV],front=0,rear=0;
+    visited[v]=true; printf("%d ",v);
+    Q[rear++]=v;
+    while(front!=rear) {
+        int u=Q[front++];
+        for(int w=0;w<G.vexnum;w++) {
+            if(G.edge[u][w]!=INF && !visited[w]) {
+                visited[w]=true;
+                printf("%d ",w);
+                Q[rear++]=w;
+            }
+        }
+    }
+}
+
+// 对非连通图做完整遍历
+void DFSTraverse(MGraph G) {
+    memset(visited,false,sizeof(visited));
+    for(int i=0;i<G.vexnum;i++)
+        if(!visited[i]) DFS(G,i);
+}`
+						},
+						{
+							label: "最短路径",
+							code: `// ── Dijkstra（单源最短路，不含负权）────────
+void Dijkstra(MGraph G, int v0, int dist[], int path[]) {
+    bool S[MaxV]={false};
+    for(int i=0;i<G.vexnum;i++) {
+        dist[i]=G.edge[v0][i];
+        path[i]=(G.edge[v0][i]<INF)?v0:-1;
+    }
+    dist[v0]=0; S[v0]=true;
+
+    for(int i=1;i<G.vexnum;i++) {
+        int u=-1, minD=INF;
+        for(int j=0;j<G.vexnum;j++)
+            if(!S[j] && dist[j]<minD) {minD=dist[j];u=j;}
+        if(u==-1) break;
+        S[u]=true;
+        // 松弛操作
+        for(int w=0;w<G.vexnum;w++) {
+            if(!S[w] && G.edge[u][w]<INF
+               && dist[u]+G.edge[u][w]<dist[w]) {
+                dist[w]=dist[u]+G.edge[u][w];
+                path[w]=u;
+            }
+        }
+    }
+}
+
+// 打印路径
+void PrintPath(int path[], int v) {
+    if(path[v]==-1){printf("%d",v);return;}
+    PrintPath(path,path[v]);
+    printf("->%d",v);
+}
+
+// ── Floyd（全源最短路，可含负权，无负权回路）─
+#define N 100
+int D[N][N], P[N][N]; // D为距离，P为前驱
+
+void Floyd(MGraph G) {
+    for(int i=0;i<G.vexnum;i++)
+        for(int j=0;j<G.vexnum;j++) {
+            D[i][j]=G.edge[i][j];
+            P[i][j]=(G.edge[i][j]<INF)?i:-1;
+        }
+    for(int k=0;k<G.vexnum;k++)  // 枚举中间顶点
+        for(int i=0;i<G.vexnum;i++)
+            for(int j=0;j<G.vexnum;j++)
+                if(D[i][k]+D[k][j]<D[i][j]) {
+                    D[i][j]=D[i][k]+D[k][j];
+                    P[i][j]=P[k][j];
+                }
+}`
+						},
+						{
+							label: "最小生成树",
+							code: `// ── Prim算法（适合稠密图，O(n²)）──────────
+void Prim(MGraph G, int start) {
+    int lowcost[MaxV]; // lowcost[v]=从已选集合到v的最小边权
+    int closest[MaxV]; // closest[v]=使lowcost[v]最小的已选顶点
+    bool inMST[MaxV]={false};
+
+    for(int i=0;i<G.vexnum;i++) {
+        lowcost[i]=G.edge[start][i];
+        closest[i]=start;
+    }
+    inMST[start]=true;
+
+    for(int i=1;i<G.vexnum;i++) {
+        // 找最小边
+        int minCost=INF,u=-1;
+        for(int j=0;j<G.vexnum;j++)
+            if(!inMST[j] && lowcost[j]<minCost)
+                {minCost=lowcost[j];u=j;}
+        if(u==-1) break;
+        printf("加入边: %d-%d 权值:%d\n",closest[u],u,minCost);
+        inMST[u]=true;
+        // 更新lowcost
+        for(int j=0;j<G.vexnum;j++) {
+            if(!inMST[j] && G.edge[u][j]<lowcost[j]) {
+                lowcost[j]=G.edge[u][j];
+                closest[j]=u;
+            }
+        }
+    }
+}
+
+// ── Kruskal算法（适合稀疏图，O(e·loge)）───
+// 需要并查集判断是否成环
+int parent[MaxV];
+int Find(int x) {
+    return parent[x]==x ? x : parent[x]=Find(parent[x]);
+}
+void Union(int x, int y) { parent[Find(x)]=Find(y); }
+
+typedef struct { int u,v,w; } Edge;
+
+int cmpEdge(const void *a, const void *b) {
+    return ((Edge*)a)->w - ((Edge*)b)->w;
+}
+
+void Kruskal(Edge edges[], int e, int n) {
+    qsort(edges, e, sizeof(Edge), cmpEdge); // 按权值升序
+    for(int i=0;i<n;i++) parent[i]=i;       // 并查集初始化
+    int cnt=0;
+    for(int i=0;i<e && cnt<n-1;i++) {
+        int pu=Find(edges[i].u), pv=Find(edges[i].v);
+        if(pu!=pv) {
+            Union(pu,pv);
+            printf("加入边: %d-%d 权值:%d\n",edges[i].u,edges[i].v,edges[i].w);
+            cnt++;
+        }
+    }
+}
+
+// ── 拓扑排序（AOV网，BFS版）─────────────────
+bool TopologicalSort(ALGraph G, int order[], int n) {
+    int indegree[MaxV]={0};
+    // 统计入度
+    for(int i=0;i<n;i++) {
+        for(ArcNode *p=G.vertices[i].first;p;p=p->next)
+            indegree[p->adjvex]++;
+    }
+    int Q[MaxV],front=0,rear=0,cnt=0;
+    for(int i=0;i<n;i++) if(indegree[i]==0) Q[rear++]=i;
+    while(front!=rear) {
+        int u=Q[front++]; order[cnt++]=u;
+        for(ArcNode *p=G.vertices[u].first;p;p=p->next) {
+            if(--indegree[p->adjvex]==0)
+                Q[rear++]=p->adjvex;
+        }
+    }
+    return cnt==n; // 若cnt<n则有环
+}`
+						},
+					],
+					exams: [{
+							q: "有向图与无向图的存储特点",
+							tags: ["基础"],
+							a: "无向图邻接矩阵是对称矩阵，每条边存两次，空间O(n²)；有向图不一定对称。邻接表适合稀疏图，查一个顶点的所有邻居高效，但判断两点间是否有边需遍历链表。"
+						},
+						{
+							q: "Dijkstra与Floyd比较",
+							tags: ["高频", "选择"],
+							a: "Dijkstra：单源，O(n²)，不支持负权边；可用堆优化到O(e·logn)。Floyd：全源，O(n³)，可含负权但不能有负权回路，状态转移：D[i][j]=min(D[i][j], D[i][k]+D[k][j])。"
+						},
+						{
+							q: "Prim与Kruskal比较",
+							tags: ["高频"],
+							a: "Prim：从顶点扩展，O(n²)适合稠密图（边多时用邻接矩阵）。Kruskal：从边排序，O(e·loge)适合稀疏图，借助并查集判断是否成环。两者均基于贪心思想。"
+						},
+						{
+							q: "拓扑排序与关键路径",
+							tags: ["大题", "中频"],
+							a: "拓扑排序（AOV网）：BFS删入度为0的顶点，可判断有无环。关键路径（AOE网）：最早发生时间=最迟发生时间的活动为关键活动，关键路径决定整个工程最短工期。"
+						},
+						{
+							q: "DFS与BFS的应用场景",
+							tags: ["选择"],
+							a: "BFS适合求无权图最短路径、最少步数。DFS适合拓扑排序、判断连通性、找强连通分量(Kosaraju/Tarjan)。DFS生成树深，BFS生成树浅。"
+						},
+					]
+				},
+
+				// ══ Chapter 6 ══════════════════════════════
+				{
+					title: "第6章 查找",
+					sub: "顺序查找 · 折半查找 · BST · AVL · B树 · 哈希表",
+					icon: "🔍",
+					iconBg: "#EAF3DE",
+					desc: "折半查找、BST、AVL树旋转、B树、哈希表及冲突处理",
+					nodes: [{
+							id: "root",
+							label: "查找",
+							x: 283,
+							y: 28,
+							w: 90,
+							h: 36,
+							color: "green",
+							root: true
+						},
+						{
+							id: "a1",
+							label: "线性查找",
+							x: 52,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "purple"
+						},
+						{
+							id: "a2",
+							label: "折半查找",
+							x: 210,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "a3",
+							label: "树型查找",
+							x: 368,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "amber"
+						},
+						{
+							id: "a4",
+							label: "哈希查找",
+							x: 512,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "coral"
+						},
+						{
+							id: "b1",
+							label: "O(n)顺序",
+							x: 12,
+							y: 188,
+							w: 92,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b2",
+							label: "哨兵优化",
+							x: 12,
+							y: 220,
+							w: 88,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b3",
+							label: "O(log n)",
+							x: 182,
+							y: 188,
+							w: 88,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b4",
+							label: "判定树/ASL",
+							x: 178,
+							y: 220,
+							w: 108,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b5",
+							label: "BST/AVL",
+							x: 338,
+							y: 188,
+							w: 86,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b6",
+							label: "B树/B+树",
+							x: 338,
+							y: 220,
+							w: 90,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b7",
+							label: "除留余数法",
+							x: 474,
+							y: 188,
+							w: 108,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b8",
+							label: "开放/拉链法",
+							x: 472,
+							y: 220,
+							w: 110,
+							h: 26,
+							color: "gray"
+						},
+					],
+					edges: [
+						["root", "a1"],
+						["root", "a2"],
+						["root", "a3"],
+						["root", "a4"],
+						["a1", "b1"],
+						["a1", "b2"],
+						["a2", "b3"],
+						["a2", "b4"],
+						["a3", "b5"],
+						["a3", "b6"],
+						["a4", "b7"],
+						["a4", "b8"]
+					],
+					codes: [{
+							label: "折半查找",
+							code: `// ── 折半查找（二分查找，要求有序顺序表）────
+int BinarySearch(int A[], int n, int key) {
+    int low=0, high=n-1;
+    while(low <= high) {
+        int mid = low + (high-low)/2; // 防止溢出
+        if     (A[mid] == key) return mid;
+        else if(A[mid] <  key) low  = mid+1;
+        else                   high = mid-1;
+    }
+    return -1;
+}
+
+// ── 递归版折半查找 ────────────────────────────
+int BSearch_R(int A[], int low, int high, int key) {
+    if(low > high) return -1;
+    int mid = (low+high)/2;
+    if(A[mid] == key) return mid;
+    if(A[mid] <  key) return BSearch_R(A, mid+1, high, key);
+    return BSearch_R(A, low, mid-1, key);
+}
+
+/* ASL成功 = (1×1 + 2×2 + 4×3 + 8×4 ...)  / n
+   n=11 判定树高度=4，ASL≈(log₂(n+1))-1 ≈ 3  */`
+						},
+						{
+							label: "BST",
+							code: `// ── 二叉搜索树 BST ───────────────────────────
+typedef struct BSTNode {
+    int key;
+    struct BSTNode *lchild, *rchild;
+} BSTNode, *BSTree;
+
+// 查找（非递归）
+BSTNode* BST_Search(BSTree T, int key) {
+    while(T && key!=T->key) {
+        if(key < T->key) T=T->lchild;
+        else             T=T->rchild;
+    }
+    return T;
+}
+
+// 插入（若已存在则不插）
+BSTree BST_Insert(BSTree T, int k) {
+    if(!T) {
+        BSTNode *s=(BSTNode*)malloc(sizeof(BSTNode));
+        s->key=k; s->lchild=s->rchild=NULL;
+        return s;
+    }
+    if(k < T->key) T->lchild = BST_Insert(T->lchild,k);
+    else if(k > T->key) T->rchild = BST_Insert(T->rchild,k);
+    return T; // k==T->key 不插
+}
+
+// 删除（三种情况）
+BSTree BST_Delete(BSTree T, int k) {
+    if(!T) return T;
+    if(k < T->key) { T->lchild = BST_Delete(T->lchild,k); }
+    else if(k > T->key) { T->rchild = BST_Delete(T->rchild,k); }
+    else {
+        if(!T->lchild) {                 // 无左子
+            BSTNode *r=T->rchild; free(T); return r;
+        } else if(!T->rchild) {          // 无右子
+            BSTNode *l=T->lchild; free(T); return l;
+        } else {                         // 有左右子：用中序后继替代
+            BSTNode *s=T->rchild;
+            while(s->lchild) s=s->lchild;
+            T->key = s->key;             // 后继值填入
+            T->rchild = BST_Delete(T->rchild, s->key); // 删后继
+        }
+    }
+    return T;
+}`
+						},
+						{
+							label: "AVL树",
+							code: `// ── AVL树（平衡二叉搜索树）─────────────────
+typedef struct AVLNode {
+    int key, height;
+    struct AVLNode *left, *right;
+} AVLNode;
+
+int Height(AVLNode *p) { return p ? p->height : 0; }
+int BF(AVLNode *p)     { return Height(p->left)-Height(p->right); }
+void UpdateH(AVLNode *p) {
+    p->height=1+(Height(p->left)>Height(p->right)?
+                  Height(p->left):Height(p->right));
+}
+
+// LL旋转（右旋）：插入在左孩子的左子树
+AVLNode* RotateRight(AVLNode *y) {
+    AVLNode *x=y->left, *T2=x->right;
+    x->right=y; y->left=T2;
+    UpdateH(y); UpdateH(x);
+    return x;
+}
+
+// RR旋转（左旋）：插入在右孩子的右子树
+AVLNode* RotateLeft(AVLNode *x) {
+    AVLNode *y=x->right, *T2=y->left;
+    y->left=x; x->right=T2;
+    UpdateH(x); UpdateH(y);
+    return y;
+}
+
+// LR旋转：先左旋左孩子，再右旋当前节点
+AVLNode* RotateLR(AVLNode *z) {
+    z->left = RotateLeft(z->left);
+    return RotateRight(z);
+}
+
+// RL旋转：先右旋右孩子，再左旋当前节点
+AVLNode* RotateRL(AVLNode *z) {
+    z->right = RotateRight(z->right);
+    return RotateLeft(z);
+}
+
+// 插入并自动平衡
+AVLNode* AVL_Insert(AVLNode *node, int key) {
+    if(!node) {
+        AVLNode *p=(AVLNode*)malloc(sizeof(AVLNode));
+        p->key=key; p->height=1; p->left=p->right=NULL;
+        return p;
+    }
+    if     (key<node->key) node->left =AVL_Insert(node->left, key);
+    else if(key>node->key) node->right=AVL_Insert(node->right,key);
+    else return node; // 重复
+    UpdateH(node);
+    int bf=BF(node);
+    // LL
+    if(bf> 1 && key<node->left->key)  return RotateRight(node);
+    // RR
+    if(bf<-1 && key>node->right->key) return RotateLeft(node);
+    // LR
+    if(bf> 1 && key>node->left->key)  return RotateLR(node);
+    // RL
+    if(bf<-1 && key<node->right->key) return RotateRL(node);
+    return node;
+}`
+						},
+						{
+							label: "哈希表",
+							code: `// ── 哈希表（开放地址法-线性探测）───────────
+#define TableSize 13   // 宜取质数
+#define EMPTY -1
+#define DELETED -2
+
+int HT[TableSize];
+
+void InitHT() { for(int i=0;i<TableSize;i++) HT[i]=EMPTY; }
+
+// 哈希函数：除留余数法
+int Hash(int key) { return key % TableSize; }
+
+// 插入（线性探测法）
+bool Insert(int key) {
+    int pos=Hash(key);
+    for(int i=0;i<TableSize;i++) {
+        int p=(pos+i)%TableSize;
+        if(HT[p]==EMPTY || HT[p]==DELETED) {
+            HT[p]=key; return true;
+        }
+        if(HT[p]==key) return false; // 已存在
+    }
+    return false; // 表满
+}
+
+// 查找（线性探测）
+int Search(int key) {
+    int pos=Hash(key);
+    for(int i=0;i<TableSize;i++) {
+        int p=(pos+i)%TableSize;
+        if(HT[p]==EMPTY) return -1;   // 未找到
+        if(HT[p]==key)   return p;    // 找到
+    }
+    return -1;
+}
+
+// ── 哈希表（拉链法，最常用）─────────────────
+typedef struct HNode {
+    int key; struct HNode *next;
+} HNode;
+
+HNode *ChainHT[TableSize]; // 指针数组，每个槽位是链表头
+
+void InitChain() { memset(ChainHT,0,sizeof(ChainHT)); }
+
+void ChainInsert(int key) {
+    int pos=Hash(key);
+    HNode *p=(HNode*)malloc(sizeof(HNode));
+    p->key=key; p->next=ChainHT[pos];
+    ChainHT[pos]=p; // 头插
+}
+
+bool ChainSearch(int key) {
+    for(HNode *p=ChainHT[Hash(key)]; p; p=p->next)
+        if(p->key==key) return true;
+    return false;
+}
+
+/* 装填因子 α = n/m (n=元素数，m=表长)
+   α越小，冲突越少，查找越快，空间利用率越低
+   线性探测 ASL成功 ≈ (1+1/(1-α))/2
+   拉链法   ASL成功 ≈ 1 + α/2                */`
+						},
+					],
+					exams: [{
+							q: "折半查找的前提与复杂度",
+							tags: ["基础", "选择"],
+							a: "必须是顺序存储且有序（链表不行，不支持随机存取）。时间O(log₂n)，判定树高度⌈log₂(n+1)⌉，ASL≈(log₂(n+1))-1。"
+						},
+						{
+							q: "AVL树四种旋转",
+							tags: ["高频", "大题"],
+							a: "LL（右旋）、RR（左旋）、LR（先左旋左子再右旋）、RL（先右旋右子再左旋）。旋转后平衡因子归正，每次插入最多旋转O(logn)次。"
+						},
+						{
+							q: "B树与B+树区别",
+							tags: ["高频"],
+							a: "B树：所有节点均存数据，叶子不相连；B+树：内部节点仅存索引，数据全在叶子，叶子用链表相连，支持范围查询。B+树更适合数据库索引。"
+						},
+						{
+							q: "哈希冲突处理方法",
+							tags: ["中频"],
+							a: "①开放地址法：线性探测（聚集）、二次探测(±k²)、双散列。②拉链法（链地址法）：冲突元素用链表串接，最常用，删除方便。装填因子α越大冲突越多。"
+						},
+						{
+							q: "ASL（平均查找长度）计算",
+							tags: ["大题", "必考"],
+							a: "ASL成功=Σ(查找第i个元素的比较次数 × 概率)；ASL失败类似。折半查找可以画判定树计算，哈希表需依据探测序列计算每个元素的比较次数。"
+						},
+					]
+				},
+
+				// ══ Chapter 7 ══════════════════════════════
+				{
+					title: "第7章 排序",
+					sub: "插入排序 · 交换排序 · 选择排序 · 归并排序",
+					icon: "⚡",
+					iconBg: "#FCEBEB",
+					desc: "各类排序算法时间/空间复杂度、稳定性比较与代码实现",
+					nodes: [{
+							id: "root",
+							label: "排序",
+							x: 288,
+							y: 28,
+							w: 82,
+							h: 36,
+							color: "red",
+							root: true
+						},
+						{
+							id: "a1",
+							label: "插入类",
+							x: 50,
+							y: 110,
+							w: 82,
+							h: 30,
+							color: "purple"
+						},
+						{
+							id: "a2",
+							label: "交换类",
+							x: 212,
+							y: 110,
+							w: 82,
+							h: 30,
+							color: "coral"
+						},
+						{
+							id: "a3",
+							label: "选择类",
+							x: 374,
+							y: 110,
+							w: 82,
+							h: 30,
+							color: "amber"
+						},
+						{
+							id: "a4",
+							label: "归并/基数",
+							x: 510,
+							y: 110,
+							w: 108,
+							h: 30,
+							color: "green"
+						},
+						{
+							id: "b1",
+							label: "直接插入O(n²)",
+							x: 2,
+							y: 188,
+							w: 130,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b2",
+							label: "希尔排序",
+							x: 6,
+							y: 220,
+							w: 106,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b3",
+							label: "冒泡排序O(n²)",
+							x: 155,
+							y: 188,
+							w: 130,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b4",
+							label: "快排O(nlogn)",
+							x: 157,
+							y: 220,
+							w: 120,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b5",
+							label: "简单选择O(n²)",
+							x: 316,
+							y: 188,
+							w: 130,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b6",
+							label: "堆排O(nlogn)",
+							x: 320,
+							y: 220,
+							w: 120,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b7",
+							label: "归并O(nlogn)",
+							x: 460,
+							y: 188,
+							w: 122,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b8",
+							label: "基数O(d×n)",
+							x: 462,
+							y: 220,
+							w: 116,
+							h: 26,
+							color: "gray"
+						},
+					],
+					edges: [
+						["root", "a1"],
+						["root", "a2"],
+						["root", "a3"],
+						["root", "a4"],
+						["a1", "b1"],
+						["a1", "b2"],
+						["a2", "b3"],
+						["a2", "b4"],
+						["a3", "b5"],
+						["a3", "b6"],
+						["a4", "b7"],
+						["a4", "b8"]
+					],
+					codes: [{
+							label: "插入排序",
+							code: `// ── 直接插入排序（稳定，O(n²)）─────────────
+void InsertSort(int A[], int n) {
+    for(int i=1; i<n; i++) {
+        if(A[i] < A[i-1]) {        // 需要插入
+            int key = A[i], j;
+            for(j=i-1; j>=0 && A[j]>key; j--)
+                A[j+1] = A[j];     // 后移
+            A[j+1] = key;
+        }
+    }
+}
+
+// ── 折半插入排序（减少比较次数，移动次数不变）
+void BInsertSort(int A[], int n) {
+    for(int i=1; i<n; i++) {
+        int key=A[i], low=0, high=i-1;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(A[mid] > key) high=mid-1;
+            else              low =mid+1;
+        }
+        for(int j=i-1; j>=high+1; j--) A[j+1]=A[j];
+        A[high+1]=key;
+    }
+}
+
+// ── 希尔排序（不稳定，时间复杂度约O(n^1.3)）
+void ShellSort(int A[], int n) {
+    for(int dk=n/2; dk>=1; dk/=2) { // 增量序列
+        for(int i=dk; i<n; i++) {
+            if(A[i] < A[i-dk]) {
+                int key=A[i], j;
+                for(j=i-dk; j>=0&&A[j]>key; j-=dk)
+                    A[j+dk]=A[j];
+                A[j+dk]=key;
+            }
+        }
+    }
+}`
+						},
+						{
+							label: "交换排序",
+							code: `// ── 冒泡排序（稳定，O(n²)）─────────────────
+void BubbleSort(int A[], int n) {
+    bool flag;
+    for(int i=0; i<n-1; i++) {
+        flag = false;
+        for(int j=n-1; j>i; j--) {
+            if(A[j-1] > A[j]) {
+                int t=A[j-1]; A[j-1]=A[j]; A[j]=t;
+                flag = true;
+            }
+        }
+        if(!flag) break; // 已有序，提前结束
+    }
+}
+
+// ── 快速排序（不稳定，平均O(nlogn)）────────
+int Partition(int A[], int low, int high) {
+    int pivot = A[low];
+    while(low < high) {
+        while(low<high && A[high]>=pivot) high--;
+        A[low] = A[high];   // 小的移到左边
+        while(low<high && A[low] <=pivot) low++;
+        A[high]= A[low];    // 大的移到右边
+    }
+    A[low] = pivot;         // 枢轴归位
+    return low;
+}
+
+void QuickSort(int A[], int low, int high) {
+    if(low < high) {
+        int p = Partition(A, low, high);
+        QuickSort(A, low,   p-1);
+        QuickSort(A, p+1, high);
+    }
+}
+
+// 优化：三数取中选枢轴，减少最坏情况出现概率
+int MedianPivot(int A[], int l, int r) {
+    int m = (l+r)/2;
+    if(A[l]>A[m]) { int t=A[l];A[l]=A[m];A[m]=t; }
+    if(A[l]>A[r]) { int t=A[l];A[l]=A[r];A[r]=t; }
+    if(A[m]>A[r]) { int t=A[m];A[m]=A[r];A[r]=t; }
+    return m; // 中间值的下标
+}`
+						},
+						{
+							label: "选择/堆排序",
+							code: `// ── 简单选择排序（不稳定，O(n²)）───────────
+void SelectSort(int A[], int n) {
+    for(int i=0; i<n-1; i++) {
+        int minIdx=i;
+        for(int j=i+1; j<n; j++)
+            if(A[j]<A[minIdx]) minIdx=j;
+        if(minIdx!=i) { int t=A[i];A[i]=A[minIdx];A[minIdx]=t; }
+    }
+}
+
+// ── 堆排序（不稳定，O(nlogn)，空间O(1)）────
+// 大根堆（下标从1开始，A[0]不用）
+void AdjustDown(int A[], int k, int n) {
+    A[0]=A[k];               // 暂存当前结点
+    for(int i=2*k; i<=n; i*=2) {
+        if(i<n && A[i]<A[i+1]) i++; // 找较大子结点
+        if(A[0]>=A[i]) break;
+        A[k]=A[i]; k=i;
+    }
+    A[k]=A[0];
+}
+
+void BuildMaxHeap(int A[], int n) {
+    for(int i=n/2; i>=1; i--)
+        AdjustDown(A,i,n);   // 从最后一个非叶开始下调
+}
+
+void HeapSort(int A[], int n) {
+    BuildMaxHeap(A,n);        // O(n) 建堆
+    for(int i=n; i>1; i--) { // O(nlogn) 排序
+        int t=A[1]; A[1]=A[i]; A[i]=t; // 堆顶与末尾交换
+        AdjustDown(A,1,i-1);  // 重新调整堆
+    }
+}
+
+// 向上调整（插入元素时用）
+void AdjustUp(int A[], int k) {
+    A[0]=A[k];
+    int i=k/2;
+    while(i>0 && A[i]<A[0]) {
+        A[k]=A[i]; k=i; i=k/2;
+    }
+    A[k]=A[0];
+}`
+						},
+						{
+							label: "归并/基数",
+							code: `// ── 归并排序（稳定，O(nlogn)，空间O(n)）───
+void Merge(int A[], int B[], int low, int mid, int high) {
+    int i=low, j=mid+1, k=low;
+    while(i<=mid && j<=high) {
+        B[k++] = (A[i]<=A[j]) ? A[i++] : A[j++]; // <=保证稳定
+    }
+    while(i<=mid)  B[k++]=A[i++];
+    while(j<=high) B[k++]=A[j++];
+}
+
+void MergeSort(int A[], int B[], int low, int high) {
+    if(low>=high) return;
+    int mid=(low+high)/2;
+    MergeSort(A,B,low,mid);
+    MergeSort(A,B,mid+1,high);
+    Merge(A,B,low,mid,high);
+    for(int i=low;i<=high;i++) A[i]=B[i]; // 回写
+}
+
+// ── 基数排序（稳定，O(d×(n+r))）─────────────
+// d=位数，r=基数(十进制r=10)，n=元素个数
+// 最低位优先(LSD)，适合整数、固定长字符串
+void RadixSort(int A[], int n, int d) {
+    int *B=(int*)malloc(n*sizeof(int));
+    int cnt[10], start[10];
+    int exp=1;
+    for(int i=0;i<d;i++,exp*=10) {
+        memset(cnt,0,sizeof(cnt));
+        for(int j=0;j<n;j++) cnt[(A[j]/exp)%10]++;
+        start[0]=0;
+        for(int j=1;j<10;j++) start[j]=start[j-1]+cnt[j-1];
+        for(int j=0;j<n;j++) B[start[(A[j]/exp)%10]++]=A[j];
+        for(int j=0;j<n;j++) A[j]=B[j];
+    }
+    free(B);
+}`
+						},
+					],
+					exams: [{
+							q: "各排序算法时间复杂度汇总",
+							tags: ["必考", "选择"],
+							a: "O(n²)：冒泡、直接插入、简单选择；O(nlogn)：快排(平均)、堆排、归并；O(n^1.3)：希尔；O(d×(n+r))：基数。快排平均最快，常数小。"
+						},
+						{
+							q: "稳定性汇总",
+							tags: ["高频", "选择"],
+							a: "稳定：冒泡、直接插入、折半插入、归并、基数（记:冒插归基）；不稳定：快速、堆、希尔、简单选择。相等元素排序后相对位置不变即稳定。"
+						},
+						{
+							q: "快速排序最坏情况",
+							tags: ["高频"],
+							a: "当序列已有序或逆序时，每次划分极不均匀，退化为O(n²)，递归深度达n。优化：随机选枢轴或三数取中，最坏情况概率极低。"
+						},
+						{
+							q: "堆排序的建堆与调整",
+							tags: ["大题"],
+							a: "建堆：从⌊n/2⌋向下调整到1，时间O(n)（注意：不是O(nlogn)）。每次输出堆顶后调整O(logn)，总排序O(nlogn)。空间O(1)，不稳定。"
+						},
+						{
+							q: "外部排序",
+							tags: ["中频"],
+							a: "外排序用于数据量超过内存的情况，基本方法是多路归并。先分批排序产生若干有序归并段，再用归并树（k路归并）合并。减少归并段数量是核心优化目标。"
+						},
+					]
+				},
+
+				// ══ Chapter 8 ══════════════════════════════
+				{
+					title: "第8章 数组与广义表",
+					sub: "数组的存储 · 特殊矩阵压缩 · 广义表",
+					icon: "🗃️",
+					iconBg: "#EEF2FF",
+					desc: "多维数组寻址、对称矩阵/三角矩阵/稀疏矩阵压缩存储、广义表",
+					nodes: [{
+							id: "root",
+							label: "数组与广义表",
+							x: 234,
+							y: 28,
+							w: 148,
+							h: 36,
+							color: "blue",
+							root: true
+						},
+						{
+							id: "a1",
+							label: "数组存储",
+							x: 60,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "purple"
+						},
+						{
+							id: "a2",
+							label: "特殊矩阵",
+							x: 228,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "teal"
+						},
+						{
+							id: "a3",
+							label: "稀疏矩阵",
+							x: 400,
+							y: 110,
+							w: 96,
+							h: 30,
+							color: "amber"
+						},
+						{
+							id: "a4",
+							label: "广义表",
+							x: 540,
+							y: 110,
+							w: 88,
+							h: 30,
+							color: "coral"
+						},
+						{
+							id: "b1",
+							label: "行优先存储",
+							x: 14,
+							y: 188,
+							w: 106,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b2",
+							label: "列优先存储",
+							x: 14,
+							y: 220,
+							w: 106,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b3",
+							label: "对称/三角矩阵",
+							x: 168,
+							y: 188,
+							w: 128,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b4",
+							label: "对角矩阵",
+							x: 174,
+							y: 220,
+							w: 110,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b5",
+							label: "三元组/十字链",
+							x: 344,
+							y: 188,
+							w: 130,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b6",
+							label: "转置算法",
+							x: 354,
+							y: 220,
+							w: 100,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b7",
+							label: "表头/表尾",
+							x: 510,
+							y: 188,
+							w: 96,
+							h: 26,
+							color: "gray"
+						},
+						{
+							id: "b8",
+							label: "递归定义",
+							x: 512,
+							y: 220,
+							w: 92,
+							h: 26,
+							color: "gray"
+						},
+					],
+					edges: [
+						["root", "a1"],
+						["root", "a2"],
+						["root", "a3"],
+						["root", "a4"],
+						["a1", "b1"],
+						["a1", "b2"],
+						["a2", "b3"],
+						["a2", "b4"],
+						["a3", "b5"],
+						["a3", "b6"],
+						["a4", "b7"],
+						["a4", "b8"]
+					],
+					codes: [{
+							label: "数组寻址",
+							code: `// ── 多维数组的存储地址计算 ───────────────────
+
+// 一维数组 A[n]（下标0~n-1）
+// LOC(A[i]) = base + i * sizeof(ElemType)
+
+// 二维数组 A[m][n]（行优先存储，C语言默认）
+// A[i][j] 的地址：
+// LOC(A[i][j]) = base + (i*n + j) * sizeof(ElemType)
+
+// 示例：A[0..4][0..3]，即5行4列，设基地址=1000，sizeof=4
+// LOC(A[2][3]) = 1000 + (2*4+3)*4 = 1000 + 44 = 1044
+
+// 列优先存储（Fortran语言）：
+// LOC(A[i][j]) = base + (j*m + i) * sizeof(ElemType)
+
+// 三维数组 A[l][m][n]（行优先）：
+// LOC(A[i][j][k]) = base + (i*m*n + j*n + k)*sizeof
+
+// ── 对称矩阵压缩存储（只存下三角）──────────
+// n×n对称矩阵 → 压缩到一维数组B[n(n+1)/2]
+// a[i][j] (i>=j) 存入 B[i*(i+1)/2 + j]
+// a[i][j] (i<j)  等于 a[j][i]，即 B[j*(j+1)/2+i]
+
+int CompressIdx(int i, int j) {
+    // 返回对称矩阵a[i][j]在压缩数组中的下标（0-based）
+    if(i >= j) return i*(i+1)/2 + j;
+    else        return j*(j+1)/2 + i;
+}
+
+// ── 下三角矩阵（仅下三角+1个常数）──────────
+// 下三角共 n(n+1)/2 个元素，常数存最后
+// a[i][j] (i>=j) → B[i*(i+1)/2 + j]
+// a[i][j] (i<j)  → 常数，存B[n(n+1)/2]
+
+// ── 对角矩阵（带状矩阵）──────────────────────
+// d条带的带状矩阵，每行最多d个非零元
+// 三对角矩阵（d=3）：a[i][j] 非零条件：|i-j|<=1
+// a[i][j] → B[2i+j] （行优先压缩，简化版）`
+						},
+						{
+							label: "稀疏矩阵",
+							code: `// ── 稀疏矩阵三元组表示 ──────────────────────
+#define MAXTERMS 1000
+typedef struct {
+    int row, col, val;
+} Triple;
+
+typedef struct {
+    Triple data[MAXTERMS]; // data[0]存矩阵总信息
+    int mu, nu, tu;        // 行数、列数、非零元个数
+} TSMatrix;
+
+// 初始化
+void InitTSMatrix(TSMatrix &M, int mu, int nu) {
+    M.mu=mu; M.nu=nu; M.tu=0;
+}
+
+// 按行优先添加非零元
+void AddElem(TSMatrix &M, int r, int c, int v) {
+    if(v==0) return;
+    M.data[M.tu].row=r; M.data[M.tu].col=c;
+    M.data[M.tu].val=v; M.tu++;
+}
+
+// ── 稀疏矩阵转置（普通算法 O(nu×tu)）───────
+void Transpose(TSMatrix M, TSMatrix &T) {
+    T.mu=M.nu; T.nu=M.mu; T.tu=M.tu;
+    int q=0;
+    for(int col=0; col<M.nu; col++) {       // 按列枚举
+        for(int p=0; p<M.tu; p++) {         // 找该列所有元
+            if(M.data[p].col==col) {
+                T.data[q].row=M.data[p].col;
+                T.data[q].col=M.data[p].row;
+                T.data[q].val=M.data[p].val;
+                q++;
+            }
+        }
+    }
+}
+
+// ── 快速转置算法 O(nu+tu) ────────────────────
+void FastTranspose(TSMatrix M, TSMatrix &T) {
+    T.mu=M.nu; T.nu=M.mu; T.tu=M.tu;
+    if(M.tu==0) return;
+    int num[M.nu], cpot[M.nu];  // 每列非零元个数、起始位置
+    memset(num,0,sizeof(num));
+    for(int p=0;p<M.tu;p++) num[M.data[p].col]++;
+    cpot[0]=0;
+    for(int col=1;col<M.nu;col++) cpot[col]=cpot[col-1]+num[col-1];
+    for(int p=0;p<M.tu;p++) {
+        int col=M.data[p].col, q=cpot[col];
+        T.data[q].row=col; T.data[q].col=M.data[p].row;
+        T.data[q].val=M.data[p].val;
+        cpot[col]++;
+    }
+}`
+						},
+						{
+							label: "广义表",
+							code: `// ── 广义表（Generalized List）────────────────
+// 广义表是线性表的推广，元素可以是原子或子表
+// 例：LS = (a, (b,c), (d,(e,f)))
+//    表头 head(LS) = a
+//    表尾 tail(LS) = ((b,c),(d,(e,f)))
+//    长度 = 3（元素个数），深度 = 3（最大嵌套层数）
+
+// 结点定义（tag=0原子，tag=1子表）
+typedef struct GNode {
+    int tag;          // 0:原子，1:子表
+    union {
+        int atom;     // 原子值
+        struct { struct GNode *hp, *tp; } ptr; // 表头/表尾
+    };
+} GNode, *GList;
+
+// 取表头（返回第一个元素）
+GList Head(GList L) {
+    if(!L || L->tag!=1) return NULL;
+    return L->ptr.hp;
+}
+
+// 取表尾（返回除第一个元素外的子表）
+GList Tail(GList L) {
+    if(!L || L->tag!=1) return NULL;
+    return L->ptr.tp;
+}
+
+// 求广义表的深度（递归）
+// 原子深度=0，空表深度=1
+int GListDepth(GList L) {
+    if(!L) return 1;         // 空表深度为1
+    if(L->tag==0) return 0;  // 原子深度为0
+    int maxDepth=0, p=L;
+    // 遍历同层兄弟
+    // 实际实现中需结合具体存储结构递归
+    return maxDepth + 1;
+}
+
+/* 常考性质：
+   1. n个括号嵌套的广义表深度=n
+   2. 广义表长度 = 最外层元素个数（子表算1个）
+   3. GetHead、GetTail互为逆操作
+   4. 广义表可以共享（同一子表被多处引用）
+   5. 广义表可以递归定义（表中含表自身）       */`
+						},
+					],
+					exams: [{
+							q: "二维数组行/列优先地址计算",
+							tags: ["高频", "填空"],
+							a: "设数组A[m][n]，行优先（C语言）：LOC(A[i][j])=base+(i×n+j)×L；列优先（Fortran）：LOC(A[i][j])=base+(j×m+i)×L，L为元素字节数。"
+						},
+						{
+							q: "对称矩阵压缩存储下标映射",
+							tags: ["高频", "计算"],
+							a: "n阶对称矩阵压缩到B[n(n+1)/2]中，a[i][j]（i≥j）存入B[i(i+1)/2+j]，a[i][j]（i<j）等于a[j][i]，即B[j(j+1)/2+i]。"
+						},
+						{
+							q: "稀疏矩阵的表示方式",
+							tags: ["中频"],
+							a: "①三元组顺序表：(行，列，值)，按行列存储，随机存取慢。②十字链表：每个非零元有行链和列链，修改方便。③快速转置O(nu+tu)利用num和cpot数组实现。"
+						},
+						{
+							q: "广义表的深度与长度",
+							tags: ["选择", "填空"],
+							a: "长度=最外层元素个数（子表算1个元素）；深度=最大括号嵌套层数，空表深度=1，原子深度=0，表的深度=1+max(各元素深度)。"
+						},
+						{
+							q: "特殊矩阵压缩的公式推导",
+							tags: ["大题"],
+							a: "三对角矩阵（带宽3）：第i行从B[2i]开始，a[i][j]（|i-j|≤1）存入B[2i+j]（近似），共存3n-2个元素。考试要求能根据条件推导映射公式。"
+						},
+					]
+				},
+			];
+
+			// ─────────────────────────────────────────────
+			//  Color palette for SVG nodes
+			// ─────────────────────────────────────────────
+			const COLORS = {
+				purple: {
+					fill: '#EEEDFE',
+					stroke: '#534AB7',
+					text: '#3C3489'
+				},
+				teal: {
+					fill: '#E1F5EE',
+					stroke: '#0F6E56',
+					text: '#085041'
+				},
+				amber: {
+					fill: '#FAEEDA',
+					stroke: '#854F0B',
+					text: '#633806'
+				},
+				coral: {
+					fill: '#FAECE7',
+					stroke: '#993C1D',
+					text: '#712B13'
+				},
+				green: {
+					fill: '#EAF3DE',
+					stroke: '#3B6D11',
+					text: '#27500A'
+				},
+				blue: {
+					fill: '#E6F1FB',
+					stroke: '#185FA5',
+					text: '#0C447C'
+				},
+				red: {
+					fill: '#FCEBEB',
+					stroke: '#A32D2D',
+					text: '#791F1F'
+				},
+				gray: {
+					fill: '#F1EFE8',
+					stroke: '#888780',
+					text: '#5F5E5A'
+				},
+			};
+
+			// ─────────────────────────────────────────────
+			//  Build overview grid
+			// ─────────────────────────────────────────────
+			function buildOverview() {
+				const grid = document.getElementById('overview-grid');
+				chapters.forEach((ch, idx) => {
+					const card = document.createElement('div');
+					card.className = 'chapter-card';
+					card.onclick = () => showChapter(idx);
+					card.innerHTML = `
+      <div class="icon" style="background:${ch.iconBg}">${ch.icon}</div>
+      <h3>第${idx+1}章 ${ch.title.replace(/第\d+章\s*/,'')}</h3>
+      <p>${ch.desc}</p>`;
+					grid.appendChild(card);
+				});
+			}
+
+			// ─────────────────────────────────────────────
+			//  Render SVG mind map
+			// ─────────────────────────────────────────────
+			function renderMindmap(ch) {
+				const svg = document.getElementById('mindmap-svg');
+				const NS = 'http://www.w3.org/2000/svg';
+				svg.innerHTML = '';
+				const nm = {};
+				ch.nodes.forEach(n => nm[n.id] = n);
+				let maxX = 0,
+					maxY = 0;
+				ch.nodes.forEach(n => {
+					maxX = Math.max(maxX, n.x + n.w + 12);
+					maxY = Math.max(maxY, n.y + n.h + 12);
+				});
+				svg.setAttribute('viewBox', `0 0 ${maxX+16} ${maxY+20}`);
+				svg.style.height = (maxY + 28) + 'px';
+
+				const defs = document.createElementNS(NS, 'defs');
+				defs.innerHTML =
+					`<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#C8C6BE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>`;
+				svg.appendChild(defs);
+
+				ch.edges.forEach(([f, t]) => {
+					const a = nm[f],
+						b = nm[t];
+					if (!a || !b) return;
+					const x1 = a.x + a.w / 2,
+						y1 = a.y + a.h,
+						x2 = b.x + b.w / 2,
+						y2 = b.y,
+						my = (y1 + y2) / 2;
+					const path = document.createElementNS(NS, 'path');
+					path.setAttribute('d', `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+					path.setAttribute('fill', 'none');
+					path.setAttribute('stroke', '#D3D1C7');
+					path.setAttribute('stroke-width', '1');
+					path.setAttribute('marker-end', 'url(#arr)');
+					svg.appendChild(path);
+				});
+
+				ch.nodes.forEach(n => {
+					const c = COLORS[n.color] || COLORS.gray;
+					const g = document.createElementNS(NS, 'g');
+					const rect = document.createElementNS(NS, 'rect');
+					rect.setAttribute('x', n.x);
+					rect.setAttribute('y', n.y);
+					rect.setAttribute('width', n.w);
+					rect.setAttribute('height', n.h);
+					rect.setAttribute('rx', '8');
+					rect.setAttribute('fill', c.fill);
+					rect.setAttribute('stroke', c.stroke);
+					rect.setAttribute('stroke-width', n.root ? '1.5' : '0.75');
+					g.appendChild(rect);
+					const txt = document.createElementNS(NS, 'text');
+					txt.setAttribute('x', n.x + n.w / 2);
+					txt.setAttribute('y', n.y + n.h / 2);
+					txt.setAttribute('text-anchor', 'middle');
+					txt.setAttribute('dominant-baseline', 'central');
+					txt.setAttribute('fill', c.text);
+					txt.setAttribute('font-size', n.root ? '13.5' : '11.5');
+					txt.setAttribute('font-weight', n.root ? '600' : '400');
+					txt.setAttribute('font-family', 'system-ui,-apple-system,sans-serif');
+					txt.textContent = n.label;
+					g.appendChild(txt);
+					svg.appendChild(g);
+				});
+			}
+
+			// ─────────────────────────────────────────────
+			//  Render code tabs
+			// ─────────────────────────────────────────────
+			function renderCodeTabs(ch) {
+				const tabBar = document.getElementById('code-tab-bar');
+				const body = document.getElementById('code-tabs-body');
+				tabBar.innerHTML = '';
+				body.innerHTML = '';
+
+				ch.codes.forEach((c, i) => {
+					// Tab button
+					const tab = document.createElement('div');
+					tab.className = 'tab' + (i === 0 ? ' active' : '');
+					tab.textContent = c.label;
+					tab.onclick = () => {
+						document.querySelectorAll('#code-tab-bar .tab').forEach(t => t.classList.remove('active'));
+						document.querySelectorAll('#code-tabs-body .tab-content').forEach(t => t.classList.remove(
+							'active'));
+						tab.classList.add('active');
+						document.getElementById('tc-' + i).classList.add('active');
+					};
+					tabBar.appendChild(tab);
+
+					// Tab content
+					const content = document.createElement('div');
+					content.className = 'tab-content' + (i === 0 ? ' active' : '');
+					content.id = 'tc-' + i;
+
+					const wrap = document.createElement('div');
+					wrap.className = 'code-wrap';
+
+					const btn = document.createElement('button');
+					btn.className = 'copy-btn';
+					btn.textContent = '复制';
+					btn.onclick = () => {
+						navigator.clipboard.writeText(c.code).then(() => {
+							btn.textContent = '已复制';
+							btn.classList.add('copied');
+							setTimeout(() => {
+								btn.textContent = '复制';
+								btn.classList.remove('copied');
+							}, 1800);
+						});
+					};
+
+					const pre = document.createElement('div');
+					pre.className = 'code-block';
+					pre.textContent = c.code;
+
+					wrap.appendChild(btn);
+					wrap.appendChild(pre);
+					content.appendChild(wrap);
+					body.appendChild(content);
+				});
+			}
+
+			// ─────────────────────────────────────────────
+			//  Render exam points
+			// ─────────────────────────────────────────────
+			function renderExams(exams) {
+				const el = document.getElementById('exam-content');
+				el.innerHTML = '';
+				exams.forEach(e => {
+					const div = document.createElement('div');
+					div.className = 'exam-item';
+					const tagHtml = e.tags.map(t => {
+						const cls = (t === '高频' || t === '必考') ? 'hard' : (t === '中频' ? 'med' : '');
+						return `<span class="key-tag ${cls}">${t}</span>`;
+					}).join('');
+					div.innerHTML =
+						`<div class="etags">${tagHtml}</div><div class="eq">${e.q}</div><div class="ea">${e.a}</div>`;
+					el.appendChild(div);
+				});
+			}
+
+			// ─────────────────────────────────────────────
+			//  Navigation helpers
+			// ─────────────────────────────────────────────
+			function setActiveNav(el) {
+				document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+				if (el) el.classList.add('active');
+			}
+
+			function showChapter(idx, navEl) {
+				const ch = chapters[idx];
+				document.getElementById('overview-page').style.display = 'none';
+				document.getElementById('chapter-page').style.display = 'block';
+				document.getElementById('ch-title').textContent = ch.title;
+				document.getElementById('ch-sub').textContent = ch.sub;
+				renderMindmap(ch);
+				renderCodeTabs(ch);
+				renderExams(ch.exams);
+				document.getElementById('main-area').scrollTop = 0;
+				if (navEl) {
+					setActiveNav(navEl);
+				} else {
+					const items = document.querySelectorAll('.nav-item');
+					setActiveNav(items[idx + 1]);
+				}
+			}
+
+			function showOverview(el) {
+				document.getElementById('overview-page').style.display = 'block';
+				document.getElementById('chapter-page').style.display = 'none';
+				setActiveNav(el || document.getElementById('nav-overview'));
+				document.getElementById('main-area').scrollTop = 0;
+			}
+
+			// ─────────────────────────────────────────────
+			//  Init
+			// ─────────────────────────────────────────────
+			buildOverview();
+		</script>
+	</body>
+</html>
